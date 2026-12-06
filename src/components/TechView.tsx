@@ -151,7 +151,7 @@ export function TechView({ onSwitchToClient }: TechViewProps) {
 
         <div className="relative mx-auto grid max-w-7xl items-center gap-10 lg:grid-cols-12">
           <div className="lg:col-span-7">
-            <div className="inline-flex items-center gap-2 rounded-full border border-cyan-400/30 bg-cyan-500/10 px-3.5 py-1 font-mono text-xs font-medium text-cyan-300">
+            <div className="inline-flex items-center gap-2   border  bg-cyan-500/10 px-3.5 py-1 font-mono text-xs font-medium text-cyan-300">
               <Terminal className="h-3.5 w-3.5" />
               <span>
                 {header.saludo} {header.nombre} Lautaro Di Salvo ·{" "}
@@ -185,7 +185,7 @@ export function TechView({ onSwitchToClient }: TechViewProps) {
                 href={InfoSocialMedia.urlCV2027}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="rounded-2xl inline-flex items-center gap-2  bg-cyan-500 px-5 py-3.5 text-sm font-bold text-slate-950 shadow-lg shadow-cyan-500/20 transition-all hover:bg-cyan-400"
+                className=" inline-flex items-center gap-2  bg-cyan-500 px-5 py-3.5 text-sm font-bold text-slate-950 shadow-lg shadow-cyan-500/20 transition-all hover:bg-cyan-400"
               >
                 <FileText className="h-4 w-4" />
                 <span>Descargar CV 2027</span>
@@ -195,7 +195,7 @@ export function TechView({ onSwitchToClient }: TechViewProps) {
                 href={InfoSocialMedia.urlGithub}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 rounded-2xl border border-white/15 bg-white/5 px-5 py-3.5 text-sm font-semibold text-white transition-colors hover:border-cyan-400/60 hover:text-cyan-300"
+                className="inline-flex items-center gap-2  border border-white/15 bg-white/5 px-5 py-3.5 text-sm font-semibold text-white transition-colors hover:border-cyan-400/60 hover:text-cyan-300"
               >
                 <GitHubIcon className="h-4 w-4" />
                 <span>GitHub</span>
@@ -205,7 +205,7 @@ export function TechView({ onSwitchToClient }: TechViewProps) {
                 href={InfoSocialMedia.urlLinkedin}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 rounded-2xl border border-white/15 bg-white/5 px-5 py-3.5 text-sm font-semibold text-white transition-colors hover:border-cyan-400/60 hover:text-cyan-300"
+                className="inline-flex items-center gap-2  border border-white/15 bg-white/5 px-5 py-3.5 text-sm font-semibold text-white transition-colors hover:border-cyan-400/60 hover:text-cyan-300"
               >
                 <LinkedInIcon className="h-4 w-4" />
                 <span>LinkedIn</span>
@@ -252,7 +252,7 @@ export function TechView({ onSwitchToClient }: TechViewProps) {
                 </div>
               </dl>
 
-              <div className="mt-5 rounded-2xl border border-white/10 bg-slate-950 p-3.5 text-xs text-slate-400">
+              <div className="mt-5  border border-white/10 bg-slate-950 p-3.5 text-xs text-slate-400">
                 ¿Buscás contratar una web sin tecnicismos?{" "}
                 <button
                   type="button"
@@ -330,7 +330,7 @@ export function TechView({ onSwitchToClient }: TechViewProps) {
           </div>
 
           {/* Ecosystem from collaborative & fullstack projects */}
-          {/*   <div className="mt-8 rounded-2xl border border-white/10 bg-slate-900/40 p-5">
+          {/*   <div className="mt-8  border border-white/10 bg-slate-900/40 p-5">
             <div className="mb-3 font-mono text-xs text-slate-400">
               Ecosistema usado en proyectos reales y colaborativos:
             </div>
@@ -379,11 +379,11 @@ export function TechView({ onSwitchToClient }: TechViewProps) {
                   onChange={(e) => setSearchQuery(e.target.value)}
                   placeholder="Buscar proyecto o tech..."
                   aria-label="Buscar proyecto o tecnología"
-                  className="w-56 rounded-xl border border-white/10 bg-slate-900 py-2 pl-9 pr-3 text-xs text-white placeholder:text-slate-500 focus:border-cyan-400 focus:outline-none sm:w-64"
+                  className="w-56 radius-5050 border border-white/10 bg-slate-900 py-2 pl-9 pr-3 text-xs text-white placeholder:text-slate-500 focus:border-cyan-400 focus:outline-none sm:w-64"
                 />
               </div>
 
-              <div className="flex rounded-xl border border-white/10 bg-slate-900 p-1 text-xs">
+              <div className="flex radius-5050 border border-white/10 bg-slate-900 p-1 text-xs">
                 {(
                   [
                     { key: "todos", label: "Todos" },
@@ -395,7 +395,7 @@ export function TechView({ onSwitchToClient }: TechViewProps) {
                     key={tab.key}
                     type="button"
                     onClick={() => setCollabFilter(tab.key)}
-                    className={`rounded-lg px-2.5 py-1 font-medium transition-colors ${
+                    className={`radius-5050 px-2.5 py-1 font-medium transition-colors ${
                       collabFilter === tab.key
                         ? "bg-cyan-500 text-slate-950"
                         : "text-slate-400 hover:text-white"
@@ -537,18 +537,18 @@ export function TechView({ onSwitchToClient }: TechViewProps) {
       {/* TECHNICAL ABOUT */}
       <section
         id="tech-sobre-mi"
-        className="border-b border-white/10 px-4 py-16 sm:px-6 sm:py-20 lg:px-8"
+        className="border-b border-white/10 px-4 py-16 sm:px-6 sm:py-20 lg:px-8 "
       >
         <div className="mx-auto grid max-w-7xl items-center gap-10 lg:grid-cols-12">
           <div className="lg:col-span-4">
             <div className="overflow-hidden radius-5050 border border-white/10 bg-slate-900 p-3">
-              <div className="aspect-square overflow-hidden rounded-2xl bg-slate-950">
+              <div className="aspect-square overflow-hidden  bg-slate-950 radius-5050">
                 <SafeImage
                   src={sobreMi.selfie}
                   alt="Lautaro Di Salvo"
                   fallbackLabel="Lautaro Di Salvo"
                   variant="avatar"
-                  className="h-full w-full object-cover"
+                  className="h-full w-full object-cover radius-5050"
                 />
               </div>
             </div>
@@ -563,11 +563,11 @@ export function TechView({ onSwitchToClient }: TechViewProps) {
             </h2>
 
             <div className="mt-4 flex flex-wrap gap-3 text-xs font-medium text-slate-300">
-              <span className="inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-white/5 px-3 py-1">
+              <span className="inline-flex items-center gap-1.5  border border-white/10 bg-white/5 px-3 py-1">
                 <MapPin className="h-3.5 w-3.5 text-cyan-400" />
                 {sobreMi.proveniencia}
               </span>
-              <span className="inline-flex items-center gap-1.5 rounded-full border border-cyan-500/30 bg-cyan-500/10 px-3 py-1 text-cyan-200">
+              <span className="inline-flex items-center gap-1.5  border border-cyan-500/30 bg-cyan-500/10 px-3 py-1 text-cyan-200">
                 {sobreMi.experiencia}
               </span>
             </div>
@@ -581,7 +581,7 @@ export function TechView({ onSwitchToClient }: TechViewProps) {
                 href={InfoSocialMedia.urlCV2027}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 rounded-2xl bg-white px-5 py-3 text-sm font-bold text-slate-950 transition-colors hover:bg-cyan-300"
+                className="inline-flex items-center gap-2  bg-white px-5 py-3 text-sm font-bold text-slate-950 transition-colors hover:bg-cyan-300"
               >
                 <FileText className="h-4 w-4" />
                 <span>Ver Curriculum Fullstack 2027</span>
@@ -590,7 +590,7 @@ export function TechView({ onSwitchToClient }: TechViewProps) {
                 href={InfoSocialMedia.urlGithub}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 rounded-2xl border border-white/15 bg-white/5 px-5 py-3 text-sm font-semibold text-white hover:border-cyan-400/50"
+                className="inline-flex items-center gap-2  border border-white/15 bg-white/5 px-5 py-3 text-sm font-semibold text-white hover:border-cyan-400/50"
               >
                 <GitHubIcon className="h-4 w-4" />
                 <span>Seguir en GitHub</span>
@@ -621,7 +621,7 @@ export function TechView({ onSwitchToClient }: TechViewProps) {
             </p>
 
             <div className="mt-7 space-y-3">
-              <div className="flex items-center justify-between rounded-2xl border border-white/10 bg-slate-900 p-4">
+              <div className="flex items-center justify-between  border border-white/10 bg-slate-900 p-4">
                 <div className="flex items-center gap-3">
                   <Mail className="h-5 w-5 text-cyan-400" />
                   <span className="font-mono text-xs text-slate-200 sm:text-sm">
@@ -652,7 +652,7 @@ export function TechView({ onSwitchToClient }: TechViewProps) {
                   href={InfoSocialMedia.urlGithub}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex items-center justify-center gap-2 rounded-2xl border border-white/10 bg-slate-900 p-3.5 text-xs font-semibold text-slate-200 hover:border-cyan-400/50 hover:text-cyan-300"
+                  className="flex items-center justify-center gap-2  border border-white/10 bg-slate-900 p-3.5 text-xs font-semibold text-slate-200 hover:border-cyan-400/50 hover:text-cyan-300"
                 >
                   <GitHubIcon className="h-4 w-4" />
                   <span>GitHub</span>
@@ -661,7 +661,7 @@ export function TechView({ onSwitchToClient }: TechViewProps) {
                   href={InfoSocialMedia.urlLinkedin}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex items-center justify-center gap-2 rounded-2xl border border-white/10 bg-slate-900 p-3.5 text-xs font-semibold text-slate-200 hover:border-cyan-400/50 hover:text-cyan-300"
+                  className="flex items-center justify-center gap-2  border border-white/10 bg-slate-900 p-3.5 text-xs font-semibold text-slate-200 hover:border-cyan-400/50 hover:text-cyan-300"
                 >
                   <LinkedInIcon className="h-4 w-4" />
                   <span>LinkedIn</span>
@@ -670,7 +670,7 @@ export function TechView({ onSwitchToClient }: TechViewProps) {
                   href={InfoSocialMedia.urlWhatsupp}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex items-center justify-center gap-2 rounded-2xl border border-white/10 bg-slate-900 p-3.5 text-xs font-semibold text-slate-200 hover:border-emerald-400/50 hover:text-emerald-300"
+                  className="flex items-center justify-center gap-2  border border-white/10 bg-slate-900 p-3.5 text-xs font-semibold text-slate-200 hover:border-emerald-400/50 hover:text-emerald-300"
                 >
                   <WhatsAppIcon className="h-4 w-4" />
                   <span>WhatsApp</span>
@@ -743,7 +743,7 @@ export function TechView({ onSwitchToClient }: TechViewProps) {
               <div className="mt-6 flex flex-wrap items-center gap-3">
                 <button
                   type="submit"
-                  className="inline-flex items-center gap-2 rounded-2xl bg-cyan-500 px-6 py-3 text-sm font-bold text-slate-950 transition-colors hover:bg-cyan-400"
+                  className="inline-flex items-center gap-2  bg-cyan-500 px-6 py-3 text-sm font-bold text-slate-950 transition-colors hover:bg-cyan-400"
                 >
                   <Send className="h-4 w-4" />
                   <span>{contacto.enviar} por Email</span>
@@ -753,7 +753,7 @@ export function TechView({ onSwitchToClient }: TechViewProps) {
                   href={buildWhatsAppHref()}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 rounded-2xl border border-white/15 bg-white/5 px-5 py-3 text-sm font-semibold text-slate-200 transition-colors hover:border-emerald-400/50 hover:text-emerald-300"
+                  className="inline-flex items-center gap-2  border border-white/15 bg-white/5 px-5 py-3 text-sm font-semibold text-slate-200 transition-colors hover:border-emerald-400/50 hover:text-emerald-300"
                 >
                   <WhatsAppIcon className="h-4 w-4" />
                   <span>Enviar por WhatsApp</span>
