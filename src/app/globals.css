@@ -23,3 +23,42 @@ body {
   background-image: radial-gradient(rgba(15, 23, 42, 0.07) 1px, transparent 1px);
   background-size: 24px 24px;
 }
+
+.blur-father-g-grid {
+  /* display: grid;  */
+  /* O el layout que estés usando */
+  transition: all 0.3s ease;
+}
+
+/* Cuando cualquier tarjeta del grid está en hover, las que NO están en hover se difuminan */
+.blur-father-g-grid:hover .blur-childs-card:not(:hover) {
+  filter: blur(5px);
+  opacity: 0.4;
+  transform: scale(0.98);
+}
+
+.blur-childs-card {
+  background: linear-gradient(
+    145deg,
+    rgba(255, 255, 255, 0.018),
+    transparent 65%
+  );
+  /* Agregamos filter y opacity a la transición para que sea suave */
+  transition:
+    background 0.25s,
+    transform 0.25s,
+    filter 0.25s,
+    opacity 0.25s;
+}
+
+.blur-childs-card:hover {
+  transform: translateY(-10px);
+  border: 1px solid #4db92c;
+  background: #91999336;
+  filter: blur(0);
+  opacity: 1;
+  z-index: 10; /* Asegura que la tarjeta activa quede por encima de las difuminadas */
+}
+.radius-5050{
+  border-radius: 31px 3px 31px 10px;
+}

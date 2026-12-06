@@ -45,7 +45,8 @@ const STACK_CATEGORIES: TechCategoryFilter[] = [
 export function TechView({ onSwitchToClient }: TechViewProps) {
   const [selectedStackCategory, setSelectedStackCategory] =
     useState<TechCategoryFilter>("Todas");
-  const [selectedProjectTech, setSelectedProjectTech] = useState<string>("Todas");
+  const [selectedProjectTech, setSelectedProjectTech] =
+    useState<string>("Todas");
   const [collabFilter, setCollabFilter] = useState<CollabFilter>("todos");
   const [searchQuery, setSearchQuery] = useState("");
   const [copiedEmail, setCopiedEmail] = useState(false);
@@ -59,7 +60,7 @@ export function TechView({ onSwitchToClient }: TechViewProps) {
 
   const projectTechnologies = useMemo(
     () => ["Todas", ...getAllProjectTechnologies()],
-    []
+    [],
   );
 
   const filteredStack = useMemo(() => {
@@ -88,7 +89,7 @@ export function TechView({ onSwitchToClient }: TechViewProps) {
         const matchesTitle = project.tituloProyecto.toLowerCase().includes(q);
         const matchesDesc = project.desc.toLowerCase().includes(q);
         const matchesTech = project.TechUsada.some((t) =>
-          t.nombre.toLowerCase().includes(q)
+          t.nombre.toLowerCase().includes(q),
         );
         if (!matchesTitle && !matchesDesc && !matchesTech) {
           return false;
@@ -114,12 +115,12 @@ export function TechView({ onSwitchToClient }: TechViewProps) {
     const subject = encodeURIComponent(
       `Contacto técnico${contactReason ? `: ${contactReason}` : ""}${
         contactName ? ` - ${contactName}` : ""
-      }`
+      }`,
     );
     const body = encodeURIComponent(
       `Hola Lautaro,\n\nNombre: ${contactName || "-"}\nMotivo / Puesto / Proyecto: ${
         contactReason || "-"
-      }\n\nMensaje:\n${contactMessage || "-"}\n`
+      }\n\nMensaje:\n${contactMessage || "-"}\n`,
     );
     return `mailto:${InfoSocialMedia.emailRaw}?subject=${subject}&body=${body}`;
   };
@@ -128,7 +129,7 @@ export function TechView({ onSwitchToClient }: TechViewProps) {
     const text = encodeURIComponent(
       `Hola Lautaro, te escribo desde tu perfil técnico.\nNombre: ${
         contactName || "-"
-      }\nMotivo: ${contactReason || "-"}\n${contactMessage || ""}`
+      }\nMotivo: ${contactReason || "-"}\n${contactMessage || ""}`,
     );
     return `https://wa.me/5492494379804?text=${text}`;
   };
@@ -153,14 +154,15 @@ export function TechView({ onSwitchToClient }: TechViewProps) {
             <div className="inline-flex items-center gap-2 rounded-full border border-cyan-400/30 bg-cyan-500/10 px-3.5 py-1 font-mono text-xs font-medium text-cyan-300">
               <Terminal className="h-3.5 w-3.5" />
               <span>
-                {header.saludo} {header.nombre} Lautaro Di Salvo · {header.profesion}
+                {header.saludo} {header.nombre} Lautaro Di Salvo ·{" "}
+                {header.profesion}
               </span>
             </div>
 
             <h1 className="mt-5 text-3xl font-extrabold tracking-tight text-white sm:text-5xl sm:leading-[1.12]">
-              Perfil Técnico{" "}
-              <span className="bg-gradient-to-r from-cyan-300 to-indigo-300 bg-clip-text text-transparent">
-                Front-End &amp; Fullstack
+              Desarrollador{" "}
+              <span className="bg-gradient-to-r  text-indigo-300 ">
+                Front-End &amp; Backend
               </span>
             </h1>
 
@@ -171,21 +173,22 @@ export function TechView({ onSwitchToClient }: TechViewProps) {
               </span>
               , integrando backends en{" "}
               <span className="font-semibold text-white">
-                Spring Boot, Golang y Node.js
+                Spring Boot, Docker y Postman
               </span>{" "}
-              con bases de datos PostgreSQL y MongoDB.
-            </p>
+              con bases de datos MySQL y PostgreSQL.
+            </p>{" "}
+          
 
             {/* Primary technical CTAs */}
             <div className="mt-8 flex flex-wrap items-center gap-3">
               <a
-                href={InfoSocialMedia.urlCV2025}
+                href={InfoSocialMedia.urlCV2027}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 rounded-2xl bg-cyan-500 px-5 py-3.5 text-sm font-bold text-slate-950 shadow-lg shadow-cyan-500/20 transition-all hover:bg-cyan-400"
+                className="rounded-2xl inline-flex items-center gap-2  bg-cyan-500 px-5 py-3.5 text-sm font-bold text-slate-950 shadow-lg shadow-cyan-500/20 transition-all hover:bg-cyan-400"
               >
                 <FileText className="h-4 w-4" />
-                <span>Descargar CV 2026</span>
+                <span>Descargar CV 2027</span>
               </a>
 
               <a
@@ -212,7 +215,7 @@ export function TechView({ onSwitchToClient }: TechViewProps) {
 
           {/* Right engineering snapshot */}
           <div className="lg:col-span-5">
-            <div className="rounded-3xl border border-white/10 bg-slate-900/90 p-6 shadow-2xl">
+            <div className="radius-5050 border border-white/10 bg-slate-900/90 p-6 shadow-2xl">
               <div className="flex items-center justify-between border-b border-white/10 pb-3 font-mono text-xs text-slate-400">
                 <span>developer-profile.ts</span>
                 <span className="text-emerald-400">● active</span>
@@ -226,17 +229,19 @@ export function TechView({ onSwitchToClient }: TechViewProps) {
                 <div className="flex justify-between gap-4 border-b border-white/5 pb-2">
                   <dt className="text-slate-400">foco_principal:</dt>
                   <dd className="text-right text-cyan-300">
-                    Next.js · React · TS
+                    Next.js · React - JS · TS
                   </dd>
                 </div>
                 <div className="flex justify-between gap-4 border-b border-white/5 pb-2">
                   <dt className="text-slate-400">experiencia:</dt>
-                  <dd className="text-right text-slate-100">+2 años (desde 2022)</dd>
+                  <dd className="text-right text-slate-100">
+                    +3 años (desde 2022)
+                  </dd>
                 </div>
                 <div className="flex justify-between gap-4 border-b border-white/5 pb-2">
                   <dt className="text-slate-400">equipos_backend:</dt>
                   <dd className="text-right text-slate-100">
-                    Spring Boot · Go · Node
+                    Java - Spring Boot · MySQL · Docker
                   </dd>
                 </div>
                 <div className="flex justify-between gap-4">
@@ -286,7 +291,7 @@ export function TechView({ onSwitchToClient }: TechViewProps) {
                   key={category}
                   type="button"
                   onClick={() => setSelectedStackCategory(category)}
-                  className={`rounded-full px-3.5 py-1.5 text-xs font-semibold transition-all ${
+                  className={` px-3.5 py-1.5 text-xs font-semibold transition-all ${
                     selectedStackCategory === category
                       ? "bg-cyan-500 text-slate-950"
                       : "border border-white/10 bg-white/5 text-slate-300 hover:border-cyan-400/50 hover:text-white"
@@ -303,7 +308,7 @@ export function TechView({ onSwitchToClient }: TechViewProps) {
             {filteredStack.map((tech) => (
               <div
                 key={tech.id}
-                className="flex items-center gap-3 rounded-2xl border border-white/10 bg-slate-900/70 p-3.5 transition-colors hover:border-cyan-400/40 hover:bg-slate-900"
+                className="radius-5050 flex items-center gap-3  border border-white/10 bg-slate-900/70 p-3.5 transition-colors  hover:bg-slate-900"
               >
                 <SafeImage
                   src={tech.img}
@@ -325,7 +330,7 @@ export function TechView({ onSwitchToClient }: TechViewProps) {
           </div>
 
           {/* Ecosystem from collaborative & fullstack projects */}
-          <div className="mt-8 rounded-2xl border border-white/10 bg-slate-900/40 p-5">
+          {/*   <div className="mt-8 rounded-2xl border border-white/10 bg-slate-900/40 p-5">
             <div className="mb-3 font-mono text-xs text-slate-400">
               Ecosistema usado en proyectos reales y colaborativos:
             </div>
@@ -338,8 +343,8 @@ export function TechView({ onSwitchToClient }: TechViewProps) {
                   {badge}
                 </span>
               ))}
-            </div>
-          </div>
+            </div> 
+          </div>*/}
         </div>
       </section>
 
@@ -359,7 +364,8 @@ export function TechView({ onSwitchToClient }: TechViewProps) {
               </h2>
               <p className="mt-2 max-w-2xl text-sm text-slate-400 sm:text-base">
                 Filtrá por tecnología, modalidad de trabajo o palabra clave para
-                encontrar la experiencia exacta que estás buscando para tu equipo.
+                encontrar la experiencia exacta que estás buscando para tu
+                equipo.
               </p>
             </div>
 
@@ -403,7 +409,7 @@ export function TechView({ onSwitchToClient }: TechViewProps) {
           </div>
 
           {/* Tech filter pills */}
-          <div className="mt-6 flex flex-wrap items-center gap-2">
+          {/* <div className="mt-6 flex flex-wrap items-center gap-2 ">
             <span className="inline-flex items-center gap-1.5 font-mono text-xs text-slate-400">
               <Filter className="h-3.5 w-3.5" />
               Tech:
@@ -422,126 +428,109 @@ export function TechView({ onSwitchToClient }: TechViewProps) {
                 {techName}
               </button>
             ))}
-          </div>
+          </div> */}
 
           {/* Projects Grid */}
-          {filteredProjects.length === 0 ? (
-            <div className="mt-10 rounded-2xl border border-white/10 bg-slate-900/60 p-10 text-center">
-              <p className="text-sm text-slate-300">
-                No se encontraron proyectos con los filtros actuales.
-              </p>
-              <button
-                type="button"
-                onClick={() => {
-                  setSelectedProjectTech("Todas");
-                  setCollabFilter("todos");
-                  setSearchQuery("");
-                }}
-                className="mt-4 rounded-xl bg-cyan-500 px-4 py-2 text-xs font-bold text-slate-950 hover:bg-cyan-400"
-              >
-                Limpiar filtros
-              </button>
-            </div>
-          ) : (
-            <div className="mt-8 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-              {filteredProjects.map((project) => (
-                <article
-                  key={`${project.id}-${project.tituloProyecto}`}
-                  className="group flex flex-col overflow-hidden rounded-2xl border border-white/10 bg-slate-900/80 transition-all hover:-translate-y-1 hover:border-cyan-400/50"
-                >
-                  <div className="relative aspect-[16/10] w-full overflow-hidden bg-slate-950">
-                    <SafeImage
-                      src={project.imagenProyecto}
-                      alt={project.tituloProyecto}
-                      fallbackLabel={project.tituloProyecto}
-                      className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
-                    />
-                    <div className="absolute left-3 top-3 flex items-center gap-1.5">
-                      <span
-                        className={`inline-flex items-center gap-1 rounded-full px-2.5 py-1 font-mono text-[10px] font-semibold backdrop-blur-md ${
-                          project.colaborative
-                            ? "border border-indigo-400/40 bg-indigo-950/80 text-indigo-200"
-                            : "border border-emerald-400/40 bg-emerald-950/80 text-emerald-200"
-                        }`}
-                      >
-                        {project.colaborative ? (
-                          <>
-                            <Users className="h-3 w-3" />
-                            Colaborativo
-                          </>
-                        ) : (
-                          <>
-                            <User className="h-3 w-3" />
-                            Individual
-                          </>
-                        )}
-                      </span>
-                    </div>
 
-                    <span className="absolute right-3 top-3 rounded-full border border-white/15 bg-slate-950/80 px-2.5 py-1 font-mono text-[10px] text-slate-300 backdrop-blur-md">
-                      {project.date}
+          <div className="blur-father-g-grid mt-8 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+            {filteredProjects.map((project) => (
+              <article
+                key={`${project.id}-${project.tituloProyecto}`}
+                className="blur-childs-card group flex flex-col overflow-hidden radius-5050 border border-white/10
+                   bg-slate-900/80 transition-all hover:-translate-y-1 hover:border-cyan-400/50"
+              >
+                <div className="relative aspect-[16/10] w-full overflow-hidden bg-slate-950">
+                  <SafeImage
+                    src={project.imagenProyecto}
+                    alt={project.tituloProyecto}
+                    fallbackLabel={project.tituloProyecto}
+                    className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                  />
+                  <div className="absolute left-3 top-3 flex items-center gap-1.5">
+                    <span
+                      className={`inline-flex items-center gap-1 rounded-full px-2.5 py-1 font-mono text-[10px] font-semibold backdrop-blur-md ${
+                        project.colaborative
+                          ? "border border-indigo-400/40 bg-indigo-950/80 text-indigo-200"
+                          : "border border-emerald-400/40 bg-emerald-950/80 text-emerald-200"
+                      }`}
+                    >
+                      {project.colaborative ? (
+                        <>
+                          <Users className="h-3 w-3" />
+                          Colaborativo
+                        </>
+                      ) : (
+                        <>
+                          <User className="h-3 w-3" />
+                          Individual
+                        </>
+                      )}
                     </span>
                   </div>
 
-                  <div className="flex flex-1 flex-col justify-between p-5">
-                    <div>
-                      <h3 className="text-lg font-bold text-white group-hover:text-cyan-300">
-                        {project.tituloProyecto}
-                      </h3>
-                      <p className="mt-2 text-sm leading-relaxed text-slate-400">
-                        {project.desc}
-                      </p>
+                  <span className="absolute right-3 top-3 rounded-full border border-white/15 bg-slate-950/80 px-2.5 py-1 font-mono text-[10px] text-slate-300 backdrop-blur-md">
+                    {project.date}
+                  </span>
+                </div>
 
-                      {/* Tech badges */}
-                      <div className="mt-4 flex flex-wrap gap-1.5">
-                        {project.TechUsada.map((tech) => (
-                          <button
-                            key={`${project.tituloProyecto}-${tech.id}-${tech.nombre}`}
-                            type="button"
-                            onClick={() => setSelectedProjectTech(tech.nombre)}
-                            title={`Filtrar por ${tech.nombre}`}
-                            className={`rounded-md px-2 py-0.5 font-mono text-[11px] transition-colors ${
-                              selectedProjectTech === tech.nombre
-                                ? "bg-cyan-500 font-semibold text-slate-950"
-                                : "border border-white/10 bg-slate-950 text-slate-300 hover:border-cyan-400/40 hover:text-cyan-200"
-                            }`}
-                          >
-                            {tech.nombre}
-                          </button>
-                        ))}
-                      </div>
-                    </div>
+                <div className="flex flex-1 flex-col justify-between p-5">
+                  <div>
+                    <h3 className="text-lg font-bold text-white group-hover:text-cyan-300">
+                      {project.tituloProyecto}
+                    </h3>
+                    <p className="mt-2 text-sm leading-relaxed text-slate-400">
+                      {project.desc}
+                    </p>
 
-                    {/* Action links */}
-                    <div className="mt-5 flex items-center gap-2.5 border-t border-white/10 pt-4">
-                      {project.linkRepo && (
-                        <a
-                          href={project.linkRepo}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-xl border border-white/15 bg-white/5 px-3 py-2 text-xs font-semibold text-slate-200 transition-colors hover:border-cyan-400/60 hover:text-cyan-200"
+                    {/* Tech badges */}
+                    <div className="mt-4 flex flex-wrap gap-1.5">
+                      {project.TechUsada.map((tech) => (
+                        <button
+                          key={`${project.tituloProyecto}-${tech.id}-${tech.nombre}`}
+                          type="button"
+                          onClick={() => setSelectedProjectTech(tech.nombre)}
+                          title={`Filtrar por ${tech.nombre}`}
+                          className={`rounded-md px-2 py-0.5 font-mono text-[11px] transition-colors ${
+                            selectedProjectTech === tech.nombre
+                              ? "bg-cyan-500 font-semibold text-slate-950"
+                              : "border border-white/10 bg-slate-950 text-slate-300 hover:border-cyan-400/40 hover:text-cyan-200"
+                          }`}
                         >
-                          <GitHubIcon className="h-3.5 w-3.5" />
-                          <span>Código</span>
-                        </a>
-                      )}
-                      {project.linkweb && (
-                        <a
-                          href={project.linkweb}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-xl bg-cyan-500 px-3 py-2 text-xs font-bold text-slate-950 transition-colors hover:bg-cyan-400"
-                        >
-                          <span>Demo</span>
-                          <ExternalLink className="h-3.5 w-3.5" />
-                        </a>
-                      )}
+                          {tech.nombre}
+                        </button>
+                      ))}
                     </div>
                   </div>
-                </article>
-              ))}
-            </div>
-          )}
+
+                  {/* Action links */}
+                  <div className="mt-5 flex items-center gap-2.5 border-t border-white/10 pt-4">
+                    {project.linkRepo && (
+                      <a
+                        href={project.linkRepo}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-xl border border-white/15 bg-white/5 px-3 py-2 text-xs font-semibold text-slate-200 transition-colors hover:border-cyan-400/60 hover:text-cyan-200"
+                      >
+                        <GitHubIcon className="h-3.5 w-3.5" />
+                        <span>Código</span>
+                      </a>
+                    )}
+                    {project.linkweb && (
+                      <a
+                        href={project.linkweb}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-xl bg-cyan-500 px-3 py-2 text-xs font-bold text-slate-950 transition-colors hover:bg-cyan-400"
+                      >
+                        <span>Demo</span>
+                        <ExternalLink className="h-3.5 w-3.5" />
+                      </a>
+                    )}
+                  </div>
+                </div>
+              </article>
+            ))}
+          </div>
         </div>
       </section>
 
@@ -552,7 +541,7 @@ export function TechView({ onSwitchToClient }: TechViewProps) {
       >
         <div className="mx-auto grid max-w-7xl items-center gap-10 lg:grid-cols-12">
           <div className="lg:col-span-4">
-            <div className="overflow-hidden rounded-3xl border border-white/10 bg-slate-900 p-3">
+            <div className="overflow-hidden radius-5050 border border-white/10 bg-slate-900 p-3">
               <div className="aspect-square overflow-hidden rounded-2xl bg-slate-950">
                 <SafeImage
                   src={sobreMi.selfie}
@@ -589,13 +578,13 @@ export function TechView({ onSwitchToClient }: TechViewProps) {
 
             <div className="mt-7 flex flex-wrap gap-3">
               <a
-                href={InfoSocialMedia.urlCV2025}
+                href={InfoSocialMedia.urlCV2027}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-2 rounded-2xl bg-white px-5 py-3 text-sm font-bold text-slate-950 transition-colors hover:bg-cyan-300"
               >
                 <FileText className="h-4 w-4" />
-                <span>Ver Curriculum Fullstack 2026</span>
+                <span>Ver Curriculum Fullstack 2027</span>
               </a>
               <a
                 href={InfoSocialMedia.urlGithub}
@@ -612,7 +601,10 @@ export function TechView({ onSwitchToClient }: TechViewProps) {
       </section>
 
       {/* TECHNICAL CONTACT */}
-      <section id="tech-contacto" className="px-4 py-16 sm:px-6 sm:py-20 lg:px-8">
+      <section
+        id="tech-contacto"
+        className="px-4 py-16 sm:px-6 sm:py-20 lg:px-8"
+      >
         <div className="mx-auto grid max-w-7xl gap-10 lg:grid-cols-12">
           <div className="lg:col-span-5">
             <span className="font-mono text-xs font-semibold uppercase tracking-wider text-cyan-400">
@@ -622,9 +614,10 @@ export function TechView({ onSwitchToClient }: TechViewProps) {
               {contacto.razonContacto}
             </h2>
             <p className="mt-3 text-sm leading-relaxed text-slate-400 sm:text-base">
-              {contacto.agradecimiento}. Si buscás sumar un desarrollador Front-End
-              / Fullstack con Next.js, TypeScript y experiencia colaborativa,
-              escribime directamente por acá o por cualquiera de mis canales.
+              {contacto.agradecimiento}. Si buscás sumar un desarrollador
+              Front-End / Fullstack con Next.js, TypeScript y experiencia
+              colaborativa, escribime directamente por acá o por cualquiera de
+              mis canales.
             </p>
 
             <div className="mt-7 space-y-3">
@@ -632,7 +625,7 @@ export function TechView({ onSwitchToClient }: TechViewProps) {
                 <div className="flex items-center gap-3">
                   <Mail className="h-5 w-5 text-cyan-400" />
                   <span className="font-mono text-xs text-slate-200 sm:text-sm">
-                    {InfoSocialMedia.emailRaw}
+                    {/* {InfoSocialMedia.emailRaw} */}
                   </span>
                 </div>
                 <button
@@ -689,7 +682,7 @@ export function TechView({ onSwitchToClient }: TechViewProps) {
           <div className="lg:col-span-7">
             <form
               onSubmit={handleSubmitMail}
-              className="rounded-3xl border border-white/10 bg-slate-900/90 p-6 sm:p-8"
+              className="radius-5050 border border-white/10 bg-slate-900/90 p-6 sm:p-8"
             >
               <div className="grid gap-4 sm:grid-cols-2">
                 <div>

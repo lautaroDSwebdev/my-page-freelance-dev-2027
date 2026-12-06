@@ -33,7 +33,7 @@ export type ServiceIconKey =
   | "sparkles"
   | "settings";
 
-export type ContactIconKey = "whatsapp" | "linkedin" | "tiktok";
+export type ContactIconKey = "whatsapp" | "linkedin" | "tiktok" | "Instagram";
 
 export interface BusinessProject {
   id: number;
@@ -202,6 +202,7 @@ export const dataApp = {
     },
     InfoSocialMedia: {
       urlGithub: "https://github.com/lautaroDSwebdev",
+      urlInstagram: "https://www.instagram.com/disawebs",
       nombregit: "github",
       urlLinkedin: "https://www.linkedin.com/in/lautaro-di-salvo-bb2308285/",
       nombreLinkedin: "linkedin",
@@ -210,7 +211,7 @@ export const dataApp = {
       urlmail: "mailto:lautarodisalvo5@gmail.com",
       emailRaw: "lautarodisalvo5@gmail.com",
       nombreMail: "mail",
-      urlCV2025: "/curriculum-fullstack-2026-Lautaro-Di-Salvo.pdf",
+      urlCV2027: "/CV-Web-Developer-Lautaro-Di-Salvo.pdf",
       nombreDriveCV: "mail",
     },
     mail: "Mail",
@@ -221,10 +222,15 @@ export const dataApp = {
       tecnologias: "Tecnologias",
       proveniencia: "Soy de Argentina",
       aprendoYmejoro: "",
-      experiencia: "+2 Años de experiencia como Programador Front-End",
+      experiencia: "+3 Años de experiencia como Desarrollador Front-End",
       sobremi1: "",
       porqueSigo:
-        "Queriendo encontrar un rumbo en mi vida luego de abordar algunas carreras, opté por la programacion y elegí orientarme por el desarrollo web en el año 2022. Actualmente soy un estudioso y apasionado desarrollador frontend que le encanta colaborar con otros desarrolladores u orientar a nuevos en este frustrante y opinionado camino, es muy reconfortante recibir feedback tanto de mi agilidad tecnica como de mi persona, es por eso que sigo mejorando y ayudando a mas gente con mucho cariño.",
+        `Queriendo encontrar un rumbo en mi vida luego de abordar algunas carreras,
+         opté por la programacion y elegí orientarme por el desarrollo web en el año 2022. 
+        Actualmente soy un estudioso y apasionado desarrollador fullstack que le encanta colaborar 
+        con otros desarrolladores u orientar a nuevos en este frustrante y opinionado camino,
+         es muy reconfortante recibir feedback tanto de mi agilidad tecnica como de mi persona,
+          es por eso que sigo mejorando y ayudando a mas gente con mucho cariño.`,
       selfie: "/mi-selfie2025.png",
     },
     sectionProjects: "Proyectos",
@@ -252,11 +258,12 @@ export const ArrayTech: TechStackItem[] = [
   { id: 43653453453504, tecnologia: "ReduxToolkit", img: "/iconoRedux.svg", category: "Estado & Datos" },
   { id: 34576656453504, tecnologia: "ReactQuery", img: "/iconoReactQ.svg", category: "Estado & Datos" },
   { id: 35665765, tecnologia: "Java", img: "/Java.svg", category: "Backend & DB" },
-  { id: 9856757, tecnologia: "SpringBoot", img: "/springboot.svg", category: "Backend & DB" },
+  { id: 9856757, tecnologia: "Spring Boot", img: "/springboot.svg", category: "Backend & DB" },
   { id: 343435565645354, tecnologia: "Git", img: "/git.svg", category: "Herramientas" },
   { id: 4355656345354, tecnologia: "Figma", img: "/figma.svg", category: "Herramientas" },
-  { id: 4355656453504, tecnologia: "Wix", img: "/wix.svg", category: "Herramientas" },
   { id: 845345656453504, tecnologia: "Firebase", img: "/iconoFirebase.svg", category: "Backend & DB" },
+  { id: 845345656453504, tecnologia: "MySQL", img: "/", category: "Backend & DB" },
+  { id: 845345656453504, tecnologia: "Postman", img: "/", category: "Backend & DB" },
 ];
 
 export const ecosystemBadgesFromProjects: string[] = [
@@ -464,6 +471,13 @@ export const siteData = {
         label: "TikTok",
         value: "Mirá mi contenido",
         href: "https://www.tiktok.com/@lautadev_98",
+        external: true,
+      },
+      {
+        icon: "Instagram" as ContactIconKey,
+        label: "Instagram",
+        value: "Mirá mi contenido",
+        href: "https://www.instagram.com/disawebs/",
         external: true,
       },
     ],
