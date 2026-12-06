@@ -37,7 +37,7 @@ export function Footer({ mode, onChangeMode }: FooterProps) {
             <button
               type="button"
               onClick={() => onChangeMode("clientes")}
-              className="inline-flex items-center gap-1.5 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-3 py-1.5 font-semibold text-emerald-300 hover:bg-emerald-500/20"
+              className="inline-flex items-center gap-1.5 radius-5050 border border-emerald-500/30 bg-emerald-500/10 px-3 py-1.5 font-semibold text-emerald-300 hover:bg-emerald-500/20"
             >
               <BriefcaseBusiness className="h-3.5 w-3.5" />
               <span>Enfoque freelance</span>
@@ -47,7 +47,7 @@ export function Footer({ mode, onChangeMode }: FooterProps) {
             <button
               type="button"
               onClick={() => onChangeMode("tech")}
-              className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 font-semibold ${
+              className={`inline-flex items-center gap-1.5 radius-5050 px-3 py-1.5 font-semibold ${
                 isClient
                   ? "border border-slate-300 bg-slate-100 text-slate-800 hover:bg-slate-200"
                   : "border border-cyan-500/30 bg-cyan-500/10 text-cyan-300 hover:bg-cyan-500/20"

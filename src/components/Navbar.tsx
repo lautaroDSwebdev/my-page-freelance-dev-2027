@@ -56,7 +56,7 @@ export function Navbar({ mode, onChangeMode }: NavbarProps) {
           title="Volver a la pantalla dividida"
         >
           <span
-            className={`flex h-9 w-9 items-center justify-center rounded-xl text-sm font-bold transition-transform group-hover:scale-105 ${
+            className={`flex h-9 w-9 items-center justify-center  text-sm font-bold transition-transform group-hover:scale-105 ${
               isClient
                 ? "bg-emerald-600 text-white shadow-sm shadow-emerald-600/20"
                 : isTech
@@ -109,7 +109,7 @@ export function Navbar({ mode, onChangeMode }: NavbarProps) {
           <div
             role="tablist"
             aria-label="Selector de enfoque"
-            className={`flex items-center gap-1 rounded-full p-1 ${pillContainerTheme}`}
+            className={`flex items-center gap-1 radius-5050 p-1 ${pillContainerTheme}`}
           >
             <button
               type="button"
@@ -117,7 +117,7 @@ export function Navbar({ mode, onChangeMode }: NavbarProps) {
               aria-selected={mode === "split"}
               onClick={() => onChangeMode("split")}
               title="Vista dividida"
-              className={`hidden items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-semibold transition-all sm:inline-flex ${
+              className={`hidden items-center gap-1.5 radius-5050 px-3 py-1.5 text-xs font-semibold transition-all sm:inline-flex ${
                 mode === "split"
                   ? isClient
                     ? "bg-slate-900 text-white shadow-sm"
@@ -136,7 +136,7 @@ export function Navbar({ mode, onChangeMode }: NavbarProps) {
               role="tab"
               aria-selected={isClient}
               onClick={() => onChangeMode("clientes")}
-              className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-semibold transition-all ${
+              className={`inline-flex items-center gap-1.5 radius-5050 px-3 py-1.5 text-xs font-semibold transition-all ${
                 isClient
                   ? "bg-emerald-600 text-white shadow-sm"
                   : "text-slate-300 hover:text-white"
@@ -151,7 +151,7 @@ export function Navbar({ mode, onChangeMode }: NavbarProps) {
               role="tab"
               aria-selected={isTech}
               onClick={() => onChangeMode("tech")}
-              className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-semibold transition-all ${
+              className={`inline-flex items-center gap-1.5 radius-5050 px-3 py-1.5 text-xs font-semibold transition-all ${
                 isTech
                   ? "bg-cyan-500 text-slate-950 shadow-sm"
                   : isClient
@@ -168,7 +168,7 @@ export function Navbar({ mode, onChangeMode }: NavbarProps) {
             <button
               type="button"
               onClick={() => setMobileOpen((prev) => !prev)}
-              className={`inline-flex h-9 w-9 items-center justify-center rounded-lg lg:hidden ${
+              className={`inline-flex h-9 w-9 items-center justify-center radius-5050 lg:hidden ${
                 isClient
                   ? "text-slate-700 hover:bg-slate-100"
                   : "text-slate-200 hover:bg-white/10"
@@ -196,7 +196,7 @@ export function Navbar({ mode, onChangeMode }: NavbarProps) {
                 key={item.href}
                 type="button"
                 onClick={() => handleNavClick(item.href)}
-                className={`rounded-lg px-3 py-2 text-left text-sm font-medium ${
+                className={`radius-5050 px-3 py-2 text-left text-sm font-medium ${
                   isClient ? "hover:bg-slate-100" : "hover:bg-white/10"
                 }`}
               >
@@ -209,7 +209,7 @@ export function Navbar({ mode, onChangeMode }: NavbarProps) {
                 setMobileOpen(false);
                 onChangeMode("split");
               }}
-              className={`mt-1 flex items-center gap-2 rounded-lg px-3 py-2 text-left text-xs font-semibold ${
+              className={`mt-1 flex items-center gap-2 radius-5050 px-3 py-2 text-left text-xs font-semibold ${
                 isClient
                   ? "bg-slate-100 text-slate-700"
                   : "bg-white/5 text-slate-300"
