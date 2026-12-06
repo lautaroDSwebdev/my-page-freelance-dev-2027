@@ -10,7 +10,7 @@ import {
   Terminal,
 } from "lucide-react";
 import { AudienceMode, dataApp, siteData } from "@/data/portfolioData";
-import { GitHubIcon, LinkedInIcon, WhatsAppIcon } from "./SocialIcons";
+import { GitHubIcon, InstagramIcon, LinkedInIcon, WhatsAppIcon } from "./SocialIcons";
 
 interface SplitGateHeroProps {
   onSelectMode: (mode: Exclude<AudienceMode, "split">) => void;
@@ -55,7 +55,7 @@ export function SplitGateHero({ onSelectMode }: SplitGateHeroProps) {
               <div className="flex items-center justify-between gap-3">
                 <span className="inline-flex items-center gap-2 rounded-full bg-emerald-100 px-3.5 py-1 text-xs font-bold uppercase tracking-wide text-emerald-800">
                   <BriefcaseBusiness className="h-3.5 w-3.5" />
-                  Para Clientes y Negocios
+                  Futuros Clientes y Negocios
                 </span>
                 <span className="text-xs font-semibold text-slate-500">
                   Sin tecnicismos
@@ -78,6 +78,8 @@ export function SplitGateHero({ onSelectMode }: SplitGateHeroProps) {
                   "Web adaptada a celulares, tablets y computadoras",
                   "Botón directo a tu WhatsApp y redes sociales",
                   "Ejemplos reales de negocios, hoteles y emprendimientos",
+                  "Integraciones de formulario para mensajeria a tus mails",
+                  "Desarrollo asistido y acelerado con inteligencia artificial",
                 ].map((point) => (
                   <li
                     key={point}
@@ -97,7 +99,7 @@ export function SplitGateHero({ onSelectMode }: SplitGateHeroProps) {
                   onClick={() => onSelectMode("clientes")}
                   className="inline-flex flex-1 items-center justify-center gap-2 rounded-2xl bg-emerald-600 px-6 py-3.5 text-sm font-bold text-white shadow-lg shadow-emerald-600/20 transition-all hover:bg-emerald-700 sm:flex-initial"
                 >
-                  <span>Ver enfoque para negocios</span>
+                  <span>Me interesa que hagas mi pagina</span>
                   <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
                 </button>
 
@@ -123,12 +125,12 @@ export function SplitGateHero({ onSelectMode }: SplitGateHeroProps) {
                   Para RRHH &amp; Equipos Tech
                 </span>
                 <span className="font-mono text-xs text-slate-400">
-                  +2 años exp.
+                  +3 años exp.
                 </span>
               </div>
 
               <h2 className="mt-6 text-2xl font-extrabold tracking-tight text-white sm:text-3xl">
-                Busco un programador por puesto, proyecto o tecnología
+                Busco un desarrollador por puesto, proyecto o tecnología
               </h2>
 
               <p className="mt-3 text-base leading-relaxed text-slate-300">
@@ -148,14 +150,14 @@ export function SplitGateHero({ onSelectMode }: SplitGateHeroProps) {
                     "Next.js",
                     "TypeScript",
                     "React",
+                    "Node.js",
                     "Tailwind",
                     "React Query",
                     "Redux Toolkit",
                     "Spring Boot",
-                    "Golang",
-                    "Node.js",
-                    "PostgreSQL",
-                    "MongoDB",
+                    "Docker",
+                    "Postman",
+                    "MySQL",
                   ].map((tech) => (
                     <span
                       key={tech}
@@ -180,7 +182,7 @@ export function SplitGateHero({ onSelectMode }: SplitGateHeroProps) {
                 </button>
 
                 <a
-                  href={dataApp.es.InfoSocialMedia.urlCV2025}
+                  href={dataApp.es.InfoSocialMedia.urlCV2027}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex items-center justify-center gap-2 rounded-2xl border border-white/15 bg-white/5 px-4 py-3.5 text-sm font-semibold text-slate-200 transition-colors hover:border-cyan-400/50 hover:text-cyan-200"
@@ -201,8 +203,17 @@ export function SplitGateHero({ onSelectMode }: SplitGateHeroProps) {
             rel="noopener noreferrer"
             className="inline-flex items-center gap-1.5 transition-colors hover:text-white"
           >
-            <GitHubIcon className="h-4 w-4" />
-            <span>GitHub /lautaroDSwebdev</span>
+          <GitHubIcon className="h-4 w-4" />
+            <span>Github / lautaroDSwebdev</span>
+          </a>
+          <a
+            href={dataApp.es.InfoSocialMedia.urlInstagram}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-1.5 transition-colors hover:text-white"
+          >
+            <InstagramIcon className="h-4 w-4" />
+            <span>instagram / disawebs</span>
           </a>
           <a
             href={dataApp.es.InfoSocialMedia.urlLinkedin}
@@ -213,12 +224,12 @@ export function SplitGateHero({ onSelectMode }: SplitGateHeroProps) {
             <LinkedInIcon className="h-4 w-4" />
             <span>LinkedIn</span>
           </a>
-          <a
+          {/* <a
             href={dataApp.es.InfoSocialMedia.urlmail}
             className="inline-flex items-center gap-1.5 transition-colors hover:text-white"
           >
             <span>{dataApp.es.InfoSocialMedia.emailRaw}</span>
-          </a>
+          </a> */}
         </div>
       </div>
     </section>

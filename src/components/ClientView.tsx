@@ -20,7 +20,7 @@ import {
   siteData,
 } from "@/data/portfolioData";
 import { SafeImage } from "./SafeImage";
-import { LinkedInIcon, TikTokIcon, WhatsAppIcon } from "./SocialIcons";
+import { InstagramIcon, LinkedInIcon, TikTokIcon, WhatsAppIcon } from "./SocialIcons";
 
 interface ClientViewProps {
   onSwitchToTech: () => void;
@@ -38,13 +38,11 @@ const SERVICE_ICON_MAP: Record<
   settings: Settings,
 };
 
-const CONTACT_ICON_MAP: Record<
-  ContactIconKey,
-  React.ComponentType<{ className?: string }>
-> = {
+const CONTACT_ICON_MAP: Record<  ContactIconKey,  React.ComponentType<{ className?: string }>> = {
   whatsapp: WhatsAppIcon,
   linkedin: LinkedInIcon,
   tiktok: TikTokIcon,
+  Instagram: InstagramIcon,
 };
 
 const SIMPLE_PROCESS_STEPS = [
@@ -79,8 +77,8 @@ export function ClientView({ onSwitchToTech }: ClientViewProps) {
         <div className="pointer-events-none absolute inset-0 client-dot-bg opacity-70" />
         <div className="relative mx-auto grid max-w-7xl items-center gap-10 lg:grid-cols-12">
           <div className="lg:col-span-7">
-            <div className="inline-flex items-center gap-2 rounded-full border border-emerald-200 bg-emerald-50 px-3.5 py-1 text-xs font-semibold text-emerald-800">
-              <span className="h-2 w-2 rounded-full bg-emerald-500" />
+            <div className="inline-flex items-center gap-2  border border-emerald-200 bg-emerald-50 px-3.5 py-1 text-xs font-semibold text-emerald-800">
+              <span className="h-2 w-2  bg-emerald-500" />
               <span>{siteData.hero.badge}</span>
               <span className="text-emerald-400">•</span>
               <span>{siteData.hero.eyebrow}</span>
@@ -99,7 +97,7 @@ export function ClientView({ onSwitchToTech }: ClientViewProps) {
                 href={siteData.hero.primaryCta.href}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2.5 rounded-2xl bg-emerald-600 px-6 py-3.5 text-sm font-bold text-white shadow-lg shadow-emerald-600/25 transition-all hover:bg-emerald-700"
+                className="inline-flex items-center gap-2.5  bg-emerald-600 px-6 py-3.5 text-sm font-bold text-white shadow-lg shadow-emerald-600/25 transition-all hover:bg-emerald-700"
               >
                 <WhatsAppIcon className="h-5 w-5" />
                 <span>{siteData.hero.primaryCta.label}</span>
@@ -107,7 +105,7 @@ export function ClientView({ onSwitchToTech }: ClientViewProps) {
 
               <a
                 href={siteData.hero.secondaryCta.href}
-                className="inline-flex items-center gap-2 rounded-2xl border border-slate-300 bg-white px-5 py-3.5 text-sm font-semibold text-slate-700 transition-colors hover:border-emerald-400 hover:text-emerald-700"
+                className="inline-flex items-center gap-2  border border-slate-300 bg-white px-5 py-3.5 text-sm font-semibold text-slate-700 transition-colors hover:border-emerald-400 hover:text-emerald-700"
               >
                 <span>{siteData.hero.secondaryCta.label}</span>
                 <ArrowDown className="h-4 w-4" />
@@ -131,7 +129,7 @@ export function ClientView({ onSwitchToTech }: ClientViewProps) {
 
           {/* Right reassurance card */}
           <div className="lg:col-span-5">
-            <div className="rounded-3xl border border-slate-200 bg-white p-6 shadow-xl shadow-slate-200/60 sm:p-8">
+            <div className=" border border-slate-200 bg-white p-6 shadow-xl shadow-slate-200/60 sm:p-8">
               <span className="text-xs font-bold uppercase tracking-wider text-emerald-700">
                 ¿Cómo trabajamos?
               </span>
@@ -156,7 +154,7 @@ export function ClientView({ onSwitchToTech }: ClientViewProps) {
                 ))}
               </div>
 
-              <div className="mt-6 rounded-2xl bg-stone-100 p-4 text-xs text-slate-600">
+              <div className="mt-6  bg-stone-100 p-4 text-xs text-slate-600">
                 ¿Sos reclutador o buscás ver código fuente y tecnologías?{" "}
                 <button
                   type="button"
@@ -187,13 +185,13 @@ export function ClientView({ onSwitchToTech }: ClientViewProps) {
             </p>
           </div>
 
-          <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3 blur-father-g-grid">
             {siteData.services.items.map((service) => {
               const Icon = SERVICE_ICON_MAP[service.icon];
               return (
                 <article
                   key={service.title}
-                  className="rounded-2xl border border-slate-200/90 bg-white p-6 shadow-sm transition-all hover:-translate-y-0.5 hover:border-emerald-300 hover:shadow-md"
+                  className="blur-childs-card  border border-slate-200/90 bg-white p-6 shadow-sm transition-all hover:-translate-y-0.5 hover:border-emerald-300 hover:shadow-md"
                 >
                   <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-emerald-50 text-emerald-700 ring-1 ring-emerald-200/70">
                     <Icon className="h-5 w-5" />
@@ -231,14 +229,14 @@ export function ClientView({ onSwitchToTech }: ClientViewProps) {
             </div>
           </div>
 
-          <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="blur-father-g-grid mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {siteData.portfolio.projects.map((project) => (
               <a
                 key={`${project.id}-${project.data}`}
                 href={project.href}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group flex flex-col overflow-hidden rounded-2xl border border-slate-200 bg-stone-50 transition-all hover:-translate-y-1 hover:border-emerald-300 hover:shadow-lg"
+                className="blur-childs-card group flex flex-col overflow-hidden  border border-slate-200 bg-stone-50 transition-all hover:-translate-y-1 hover:border-emerald-300 hover:shadow-lg"
               >
                 <div className="relative aspect-[16/10] w-full overflow-hidden bg-slate-200">
                   <SafeImage
@@ -247,7 +245,7 @@ export function ClientView({ onSwitchToTech }: ClientViewProps) {
                     fallbackLabel={project.data}
                     className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
                   />
-                  <span className="absolute right-3 top-3 rounded-full bg-white/90 px-2.5 py-1 text-[11px] font-semibold text-slate-700 shadow-sm backdrop-blur-sm">
+                  <span className="absolute right-3 top-3  bg-white/90 px-2.5 py-1 text-[11px] font-semibold text-slate-700 shadow-sm backdrop-blur-sm">
                     {project.date}
                   </span>
                 </div>
@@ -275,8 +273,8 @@ export function ClientView({ onSwitchToTech }: ClientViewProps) {
       <section id="sobre-mi" className="px-4 py-16 sm:px-6 sm:py-20 lg:px-8">
         <div className="mx-auto grid max-w-7xl items-center gap-10 lg:grid-cols-12">
           <div className="lg:col-span-5">
-            <div className="overflow-hidden rounded-3xl border border-slate-200 bg-white p-3 shadow-lg">
-              <div className="aspect-[4/4] overflow-hidden rounded-2xl bg-slate-100">
+            <div className="overflow-hidden  border border-slate-200 bg-white p-3 shadow-lg">
+              <div className="aspect-[4/4] overflow-hidden  bg-slate-100">
                 <SafeImage
                   src={siteData.about.photo.src}
                   alt={siteData.about.photo.alt}
@@ -319,7 +317,7 @@ export function ClientView({ onSwitchToTech }: ClientViewProps) {
                 href={siteData.about.cv.href}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 rounded-2xl border border-slate-300 bg-white px-5 py-3 text-sm font-bold text-slate-800 transition-colors hover:border-emerald-400 hover:text-emerald-700"
+                className="inline-flex items-center gap-2  border border-slate-300 bg-white px-5 py-3 text-sm font-bold text-slate-800 transition-colors hover:border-emerald-400 hover:text-emerald-700"
               >
                 <FileText className="h-4 w-4" />
                 <span>{siteData.about.cv.label}</span>
@@ -356,10 +354,10 @@ export function ClientView({ onSwitchToTech }: ClientViewProps) {
                   href={card.href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="group flex items-center justify-between gap-4 rounded-2xl border border-emerald-800/80 bg-emerald-900/50 p-6 transition-all hover:-translate-y-0.5 hover:border-emerald-400/60 hover:bg-emerald-900"
+                  className="group flex items-center justify-between gap-4  border border-emerald-800/80 bg-emerald-900/50 p-6 transition-all hover:-translate-y-0.5 hover:border-emerald-400/60 hover:bg-emerald-900"
                 >
                   <div className="flex items-center gap-4">
-                    <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-emerald-500/20 text-emerald-300 ring-1 ring-emerald-400/30">
+                    <span className="flex h-12 w-12 items-center justify-center  bg-emerald-500/20 text-emerald-300 ring-1 ring-emerald-400/30">
                       <Icon className="h-5 w-5" />
                     </span>
                     <div>

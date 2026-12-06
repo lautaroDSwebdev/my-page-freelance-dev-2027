@@ -40,7 +40,7 @@ export function Footer({ mode, onChangeMode }: FooterProps) {
               className="inline-flex items-center gap-1.5 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-3 py-1.5 font-semibold text-emerald-300 hover:bg-emerald-500/20"
             >
               <BriefcaseBusiness className="h-3.5 w-3.5" />
-              <span>Enfoque para Negocios</span>
+              <span>Enfoque freelance</span>
             </button>
           )}
           {mode !== "tech" && (
@@ -54,7 +54,7 @@ export function Footer({ mode, onChangeMode }: FooterProps) {
               }`}
             >
               <Code2 className="h-3.5 w-3.5" />
-              <span>Perfil Técnico</span>
+              <span>Enfoque Programador</span>
             </button>
           )}
           <a
