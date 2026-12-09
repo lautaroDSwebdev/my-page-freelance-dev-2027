@@ -1,7 +1,13 @@
 "use client";
 
-import React, { useState } from "react";
-import { BriefcaseBusiness, Code2, Menu, SplitSquareHorizontal, X } from "lucide-react";
+import React, { useEffect, useState } from "react";
+import {
+  BriefcaseBusiness,
+  Code2,
+  Menu,
+  SplitSquareHorizontal,
+  X,
+} from "lucide-react";
 import { AudienceMode, siteData } from "@/data/portfolioData";
 
 interface NavbarProps {
@@ -27,6 +33,8 @@ export function Navbar({ mode, onChangeMode }: NavbarProps) {
 
   const navLinks = isClient ? CLIENT_NAV_LINKS : isTech ? TECH_NAV_LINKS : [];
 
+
+  console.log(navLinks)
   const headerTheme = isClient
     ? "border-slate-200/80 bg-white/85 text-slate-900"
     : "border-white/10 bg-slate-950/85 text-slate-100";
@@ -43,6 +51,38 @@ export function Navbar({ mode, onChangeMode }: NavbarProps) {
     }
   };
 
+  const [activeSection, setActiveSection] = useState("");
+
+  // Scroll spy: detecta la sección activa
+  useEffect(() => {
+    const handleScroll = () => {
+      for (let i = navLinks.length - 1; i >= 0; i--) {
+        const section = document.getElementById(navLinks[i].href);
+        if (section) {
+          const rect = section.getBoundingClientRect();
+          if (rect.top <= 200 && rect.bottom >= 560) {
+            console.log(rect);
+            setActiveSection(navLinks[i].href);
+            break;
+          }
+        }
+      }
+    };
+
+    window.addEventListener("scroll", handleScroll);
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, []);
+
+  const getNavButtonClassName = (href: string) => {
+    console.log(href);
+    // const activeClass = activeSection === href ? "active" : "";
+    // const themeClass = isClient
+    //   ? "text-slate-600 hover:text-emerald-700"
+    //   : "text-slate-300 hover:text-cyan-300";
+
+    // return `underline-animation text-sm font-medium transition-colors ${activeClass} ${themeClass}`;
+  };
+  const isSectionActive = (href: string) => activeSection === href;
   return (
     <header
       className={`sticky top-0 z-50 border-b backdrop-blur-md transition-colors duration-300 ${headerTheme}`}
@@ -56,19 +96,15 @@ export function Navbar({ mode, onChangeMode }: NavbarProps) {
           title="Volver a la pantalla dividida"
         >
           <span
-            className={`flex h-9 w-9 items-center justify-center  text-sm font-bold transition-transform group-hover:scale-105 ${
-              isClient
-                ? "bg-emerald-600 text-white shadow-sm shadow-emerald-600/20"
-                : isTech
-                ? "bg-cyan-500/15 font-mono text-cyan-300 ring-1 ring-cyan-400/40"
-                : "bg-gradient-to-br from-emerald-500 to-cyan-500 text-slate-950"
-            }`}
+            className={`flex h-9 w-9 items-center justify-center  text-sm font-bold transition-transform group-hover:scale-105
+               bg-emerald-600 text-white shadow-sm shadow-emerald-600/20
+              `}
           >
             {isTech ? "</>" : "DS"}
           </span>
           <div className="leading-tight">
             <span className="block text-sm font-bold tracking-tight sm:text-base">
-              {isTech ? "lautaroDSwebdev" : siteData.brand.shortName}
+              {isTech ? "Lautaro Di Salvo" : siteData.brand.shortName}
             </span>
             <span
               className={`block text-[11px] ${
@@ -78,25 +114,25 @@ export function Navbar({ mode, onChangeMode }: NavbarProps) {
               {isTech
                 ? "Front-End / Fullstack Dev"
                 : isClient
-                ? siteData.brand.role
-                : siteData.brand.name}
+                  ? siteData.brand.role
+                  : siteData.brand.name}
             </span>
           </div>
         </button>
 
         {/* Center anchor links when a mode is selected */}
         {navLinks.length > 0 && (
-          <nav className="hidden items-center gap-6 lg:flex" aria-label="Navegación de sección">
+          <nav
+            className="hidden items-center gap-6 lg:flex"
+            aria-label="Navegación de sección"
+          >
             {navLinks.map((item) => (
               <button
                 key={item.href}
                 type="button"
                 onClick={() => handleNavClick(item.href)}
-                className={`text-sm font-medium transition-colors ${
-                  isClient
-                    ? "text-slate-600 hover:text-emerald-700"
-                    : "text-slate-300 hover:text-cyan-300"
-                }`}
+                aria-current={activeSection === item.href ? "true" : undefined}
+                className={getNavButtonClassName(item.href)}
               >
                 {item.label}
               </button>
@@ -123,8 +159,8 @@ export function Navbar({ mode, onChangeMode }: NavbarProps) {
                     ? "bg-slate-900 text-white shadow-sm"
                     : "bg-white/15 text-white shadow-sm"
                   : isClient
-                  ? "text-slate-600 hover:text-slate-900"
-                  : "text-slate-400 hover:text-slate-100"
+                    ? "text-slate-600 hover:text-slate-900"
+                    : "text-slate-400 hover:text-slate-100"
               }`}
             >
               <SplitSquareHorizontal className="h-3.5 w-3.5" />
@@ -155,8 +191,8 @@ export function Navbar({ mode, onChangeMode }: NavbarProps) {
                 isTech
                   ? "bg-cyan-500 text-slate-950 shadow-sm"
                   : isClient
-                  ? "text-slate-600 hover:text-slate-900"
-                  : "text-slate-300 hover:text-white"
+                    ? "text-slate-600 hover:text-slate-900"
+                    : "text-slate-300 hover:text-white"
               }`}
             >
               <Code2 className="h-3.5 w-3.5" />
@@ -175,7 +211,11 @@ export function Navbar({ mode, onChangeMode }: NavbarProps) {
               }`}
               aria-label="Abrir menú"
             >
-              {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+              {mobileOpen ? (
+                <X className="h-5 w-5" />
+              ) : (
+                <Menu className="h-5 w-5" />
+              )}
             </button>
           )}
         </div>

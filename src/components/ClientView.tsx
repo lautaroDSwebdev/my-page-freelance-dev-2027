@@ -2,13 +2,11 @@
 
 import React from "react";
 import {
-  ArrowDown,
   ArrowUpRight,
-  Check,
-  Code2,
   FileText,
   MessageCircle,
   Monitor,
+  Scissors,
   Search,
   Settings,
   Smartphone,
@@ -38,131 +36,147 @@ const SERVICE_ICON_MAP: Record<
   settings: Settings,
 };
 
-const CONTACT_ICON_MAP: Record<  ContactIconKey,  React.ComponentType<{ className?: string }>> = {
+const CONTACT_ICON_MAP: Record<
+  ContactIconKey,
+  React.ComponentType<{ className?: string }>
+> = {
   whatsapp: WhatsAppIcon,
   linkedin: LinkedInIcon,
   tiktok: TikTokIcon,
   Instagram: InstagramIcon,
 };
 
-const SIMPLE_PROCESS_STEPS = [
+export const SIMPLE_PROCESS_STEPS = [
   {
     step: "01",
-    title: "Me contás sobre tu negocio",
+    title: "Detectamos tus dolores y objetivos",
     description:
-      "Charlamos por WhatsApp sobre qué ofrecés, a quién le vendés y qué querés lograr con tu página.",
+      "Charlamos por WhatsApp sobre tu día a día, qué tareas te quitan tiempo, qué frena tus ventas y qué necesitás resolver con tu web.",
   },
   {
     step: "02",
-    title: "Diseño y armo tu web",
+    title: "Diseño UX y desarrollo a medida con IA",
     description:
-      "Me encargo de toda la parte técnica para que vos no tengas que preocuparte por códigos ni configuraciones.",
+      "Combino diseño UX y desarrollo personalizado con IA para acelerar los procesos, creando una solución hecha a la medida de tu operación.",
   },
   {
     step: "03",
-    title: "Tu web online y lista",
+    title: "Tu web online y lista para convertir",
     description:
-      "La dejamos funcionando en celulares y computadoras, con accesos directos para que tus clientes te escriban.",
+      "Queda funcionando en celulares y computadoras, pensada para aliviar tu carga diaria y llevar consultas reales directo a tu WhatsApp.",
   },
 ];
 
+/* Paleta: tinta #1B2A5C, esmeralda #059669, papel #EEF1F6, fondo #E4E9F1, esmeralda claro (sobre tinta) #34D399 */
+const PAPER_SHEET =
+  "relative isolate border border-[#1B2A5C]/60 bg-[#EEF1F6] text-[#1B2A5C] before:absolute before:inset-0 before:-z-10 before:translate-x-2 before:translate-y-2 before:border before:border-[#059669]/60 before:bg-[#059669]/15";
+
+const FOCUS =
+  "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#059669]";
+
+const BTN_INK = `inline-flex items-center gap-2 bg-[#1B2A5C] px-5 py-3 text-sm font-semibold text-[#EEF1F6] transition-colors hover:bg-[#059669] ${FOCUS}`;
+
+const BTN_LINE = `inline-flex items-center gap-2 border border-[#1B2A5C]/60 px-5 py-3 text-sm font-semibold transition-colors hover:border-[#059669] hover:bg-[#059669] hover:text-white ${FOCUS}`;
+
+const H2 =
+  "font-display text-3xl font-bold leading-tight tracking-tight sm:text-4xl";
+
 export function ClientView({ onSwitchToTech }: ClientViewProps) {
   return (
-    <div className="bg-stone-50 text-slate-900">
+    <div className="bg-[#E4E9F1] text-[#1B2A5C]">
       {/* HERO */}
       <section
         id="inicio"
-        className="relative overflow-hidden border-b border-slate-200/80 bg-gradient-to-b from-white via-stone-50 to-emerald-50/40 px-4 py-14 sm:px-6 sm:py-20 lg:px-8"
+        className="border-b border-[#1B2A5C]/20 px-4 py-14 sm:px-6 sm:py-20 lg:px-8"
       >
-        <div className="pointer-events-none absolute inset-0 client-dot-bg opacity-70" />
-        <div className="relative mx-auto grid max-w-7xl items-center gap-10 lg:grid-cols-12">
+        <div className="mx-auto grid max-w-7xl items-center gap-12 lg:grid-cols-12">
           <div className="lg:col-span-7">
-            <div className="inline-flex items-center gap-2  border border-emerald-200 bg-emerald-50 px-3.5 py-1 text-xs font-semibold text-emerald-800">
-              <span className="h-2 w-2  bg-emerald-500" />
-              <span>{siteData.hero.badge}</span>
-              <span className="text-emerald-400">•</span>
-              <span>{siteData.hero.eyebrow}</span>
-            </div>
+            <p className="text-sm text-[#1B2A5C]/70">
+              {siteData.hero.badge}, {siteData.hero.eyebrow}
+            </p>
 
-            <h1 className="mt-5 text-3xl font-extrabold tracking-tight text-slate-900 sm:text-5xl sm:leading-[1.12]">
+            <h1 className="font-display mt-4 text-4xl font-bold leading-[1.05] tracking-tight sm:text-6xl">
               {siteData.hero.title}
             </h1>
 
-            <p className="mt-5 max-w-2xl text-base leading-relaxed text-slate-600 sm:text-lg">
+            <p className="mt-5 max-w-xl text-base leading-relaxed text-[#1B2A5C]/80 sm:text-lg">
               {siteData.hero.description}
             </p>
 
-            <div className="mt-8 flex flex-wrap items-center gap-3.5">
+            <div className="mt-8 flex flex-wrap items-center gap-3">
               <a
                 href={siteData.hero.primaryCta.href}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2.5  bg-emerald-600 px-6 py-3.5 text-sm font-bold text-white shadow-lg shadow-emerald-600/25 transition-all hover:bg-emerald-700"
+                className={BTN_INK}
               >
                 <WhatsAppIcon className="h-5 w-5" />
                 <span>{siteData.hero.primaryCta.label}</span>
               </a>
 
-              <a
-                href={siteData.hero.secondaryCta.href}
-                className="inline-flex items-center gap-2  border border-slate-300 bg-white px-5 py-3.5 text-sm font-semibold text-slate-700 transition-colors hover:border-emerald-400 hover:text-emerald-700"
-              >
+              <a href={siteData.hero.secondaryCta.href} className={BTN_LINE}>
                 <span>{siteData.hero.secondaryCta.label}</span>
-                <ArrowDown className="h-4 w-4" />
               </a>
             </div>
 
-            {/* Stats */}
-            <div className="mt-10 grid max-w-lg grid-cols-3 gap-4 border-t border-slate-200 pt-7">
+            {/* Totales, como renglones de un presupuesto */}
+            <dl className="mt-10 max-w-md border-t-2 border-[#1B2A5C] pt-3">
               {siteData.stats.map((stat) => (
-                <div key={stat.label}>
-                  <div className="text-2xl font-extrabold text-emerald-700 sm:text-3xl">
+                <div key={stat.label} className="flex items-baseline gap-2 py-1.5">
+                  <dt className="text-sm">{stat.label}</dt>
+                  <span
+                    aria-hidden
+                    className="flex-1 border-b border-dotted border-[#1B2A5C]/40"
+                  />
+                  <dd className="font-hand text-3xl leading-none text-[#059669]">
                     {stat.value}
-                  </div>
-                  <div className="mt-0.5 text-xs font-medium text-slate-600 sm:text-sm">
-                    {stat.label}
-                  </div>
+                  </dd>
                 </div>
               ))}
-            </div>
+            </dl>
           </div>
 
-          {/* Right reassurance card */}
+          {/* Hoja: cómo trabajo */}
           <div className="lg:col-span-5">
-            <div className=" border border-slate-200 bg-white p-6 shadow-xl shadow-slate-200/60 sm:p-8">
-              <span className="text-xs font-bold uppercase tracking-wider text-emerald-700">
-                ¿Cómo trabajamos?
-              </span>
-              <h2 className="mt-1.5 text-xl font-bold text-slate-900">
+            <div className={`${PAPER_SHEET} rotate-[0.6deg] p-6 sm:p-8`}>
+              <div className="border-b-2 border-[#1B2A5C] pb-3">
+                <span className="font-display text-xl font-bold">¿Cómo trabajo?</span>
+              </div>
+
+              <h2 className="font-hand mt-4 text-3xl leading-tight text-[#059669] sm:text-4xl">
                 Simple, claro y sin palabras técnicas
               </h2>
-              <div className="mt-6 space-y-5">
+
+              <ol className="mt-4 border-t border-[#1B2A5C]/25">
                 {SIMPLE_PROCESS_STEPS.map((item) => (
-                  <div key={item.step} className="flex gap-3.5">
-                    <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-emerald-100 text-xs font-extrabold text-emerald-800">
-                      {item.step}
+                  <li
+                    key={item.step}
+                    className="flex gap-4 border-b border-[#1B2A5C]/25 py-4"
+                  >
+                    <span
+                      aria-hidden
+                      className="font-hand w-6 shrink-0 text-3xl leading-none text-[#059669]"
+                    >
+                      {parseInt(item.step, 10)}.
                     </span>
                     <div>
-                      <h3 className="text-sm font-bold text-slate-900">
-                        {item.title}
-                      </h3>
-                      <p className="mt-1 text-xs leading-relaxed text-slate-600 sm:text-sm">
+                      <h3 className="text-sm font-bold">{item.title}</h3>
+                      <p className="mt-1 text-sm leading-relaxed text-[#1B2A5C]/80">
                         {item.description}
                       </p>
                     </div>
-                  </div>
+                  </li>
                 ))}
-              </div>
+              </ol>
 
-              <div className="mt-6  bg-stone-100 p-4 text-xs text-slate-600">
+              <div className="mt-5 border-t-2 border-dashed border-[#1B2A5C]/50 pt-4 text-xs text-[#1B2A5C]/80">
                 ¿Sos reclutador o buscás ver código fuente y tecnologías?{" "}
                 <button
                   type="button"
                   onClick={onSwitchToTech}
-                  className="inline-flex items-center gap-1 font-bold text-emerald-700 underline-offset-2 hover:underline"
+                  className={`font-bold underline decoration-[#059669] decoration-2 underline-offset-4 ${FOCUS}`}
                 >
                   Cambiar a Perfil Técnico
-                  <Code2 className="h-3.5 w-3.5" />
                 </button>
               </div>
             </div>
@@ -174,34 +188,29 @@ export function ClientView({ onSwitchToTech }: ClientViewProps) {
       <section id="servicios" className="px-4 py-16 sm:px-6 sm:py-20 lg:px-8">
         <div className="mx-auto max-w-7xl">
           <div className="max-w-2xl">
-            <span className="text-xs font-bold uppercase tracking-wider text-emerald-700">
-              {siteData.services.sectionLabel}
-            </span>
-            <h2 className="mt-2 text-2xl font-extrabold tracking-tight text-slate-900 sm:text-4xl">
-              {siteData.services.title}
-            </h2>
-            <p className="mt-3 text-base leading-relaxed text-slate-600">
+            <h2 className={H2}>{siteData.services.title}</h2>
+            <p className="mt-3 text-base leading-relaxed text-[#1B2A5C]/80">
               {siteData.services.description}
             </p>
           </div>
 
-          <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3 blur-father-g-grid">
+          <div className="mt-10 grid border-t-2 border-[#1B2A5C] md:grid-cols-2 md:gap-x-14">
             {siteData.services.items.map((service) => {
               const Icon = SERVICE_ICON_MAP[service.icon];
               return (
                 <article
                   key={service.title}
-                  className="blur-childs-card  border border-slate-200/90 bg-white p-6 shadow-sm transition-all hover:-translate-y-0.5 hover:border-emerald-300 hover:shadow-md"
+                  className="animation_scroll flex gap-4 border-b border-[#1B2A5C]/25 py-6"
                 >
-                  <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-emerald-50 text-emerald-700 ring-1 ring-emerald-200/70">
-                    <Icon className="h-5 w-5" />
+                  <Icon className="mt-1 h-6 w-6 shrink-0 text-[#059669]" />
+                  <div>
+                    <h3 className="font-display text-lg font-bold">
+                      {service.title}
+                    </h3>
+                    <p className="mt-1.5 text-sm leading-relaxed text-[#1B2A5C]/80">
+                      {service.description}
+                    </p>
                   </div>
-                  <h3 className="mt-4 text-lg font-bold text-slate-900">
-                    {service.title}
-                  </h3>
-                  <p className="mt-2 text-sm leading-relaxed text-slate-600">
-                    {service.description}
-                  </p>
                 </article>
               );
             })}
@@ -212,56 +221,47 @@ export function ClientView({ onSwitchToTech }: ClientViewProps) {
       {/* PORTFOLIO */}
       <section
         id="portfolio"
-        className="border-y border-slate-200/80 bg-white px-4 py-16 sm:px-6 sm:py-20 lg:px-8"
+        className="border-y border-[#1B2A5C]/20 bg-[#EEF1F6] px-4 py-16 sm:px-6 sm:py-20 lg:px-8"
       >
         <div className="mx-auto max-w-7xl">
-          <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
-            <div className="max-w-2xl">
-              <span className="text-xs font-bold uppercase tracking-wider text-emerald-700">
-                {siteData.portfolio.sectionLabel}
-              </span>
-              <h2 className="mt-2 text-2xl font-extrabold tracking-tight text-slate-900 sm:text-4xl">
-                {siteData.portfolio.title}
-              </h2>
-              <p className="mt-3 text-base leading-relaxed text-slate-600">
-                {siteData.portfolio.description}
-              </p>
-            </div>
+          <div className="max-w-2xl">
+            <h2 className={H2}>{siteData.portfolio.title}</h2>
+            <p className="mt-3 text-base leading-relaxed text-[#1B2A5C]/80">
+              {siteData.portfolio.description}
+            </p>
           </div>
 
-          <div className="blur-father-g-grid mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="mt-10 grid gap-x-8 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
             {siteData.portfolio.projects.map((project) => (
               <a
                 key={`${project.id}-${project.data}`}
                 href={project.href}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="blur-childs-card group flex flex-col overflow-hidden  border border-slate-200 bg-stone-50 transition-all hover:-translate-y-1 hover:border-emerald-300 hover:shadow-lg"
+                className={`animation_scroll group flex flex-col ${FOCUS}`}
               >
-                <div className="relative aspect-[16/10] w-full overflow-hidden bg-slate-200">
+                <div className="relative aspect-[16/10] w-full overflow-hidden border border-[#1B2A5C]/60 bg-[#D3DAE7]">
                   <SafeImage
                     src={project.img}
                     alt={project.data}
                     fallbackLabel={project.data}
-                    className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                    className="h-full w-full object-cover"
                   />
-                  <span className="absolute right-3 top-3  bg-white/90 px-2.5 py-1 text-[11px] font-semibold text-slate-700 shadow-sm backdrop-blur-sm">
+                  <span className="absolute right-0 top-0 border-b border-l border-[#1B2A5C]/60 bg-[#EEF1F6] px-2.5 py-1 text-xs font-semibold">
                     {project.date}
                   </span>
                 </div>
 
-                <div className="flex flex-1 items-center justify-between gap-3 p-5">
+                <div className="mt-3 flex items-start justify-between gap-3">
                   <div>
-                    <h3 className="text-base font-bold text-slate-900 group-hover:text-emerald-700">
+                    <h3 className="font-display text-lg font-bold underline decoration-transparent decoration-2 underline-offset-4 transition-colors group-hover:decoration-[#059669]">
                       {project.data}
                     </h3>
-                    <p className="mt-0.5 text-xs font-medium text-slate-500">
+                    <p className="mt-0.5 text-sm text-[#1B2A5C]/70">
                       Web desarrollada con {project.tech}
                     </p>
                   </div>
-                  <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-slate-200 bg-white text-slate-600 transition-colors group-hover:border-emerald-300 group-hover:bg-emerald-600 group-hover:text-white">
-                    <ArrowUpRight className="h-4 w-4" />
-                  </span>
+                  <ArrowUpRight className="mt-1 h-5 w-5 shrink-0 text-[#059669]" />
                 </div>
               </a>
             ))}
@@ -271,10 +271,10 @@ export function ClientView({ onSwitchToTech }: ClientViewProps) {
 
       {/* ABOUT */}
       <section id="sobre-mi" className="px-4 py-16 sm:px-6 sm:py-20 lg:px-8">
-        <div className="mx-auto grid max-w-7xl items-center gap-10 lg:grid-cols-12">
+        <div className="mx-auto grid max-w-7xl items-center gap-12 lg:grid-cols-12">
           <div className="lg:col-span-5">
-            <div className="overflow-hidden  border border-slate-200 bg-white p-3 shadow-lg">
-              <div className="aspect-[4/4] overflow-hidden  bg-slate-100">
+            <div className={`${PAPER_SHEET} -rotate-[0.6deg] p-3`}>
+              <div className="aspect-square overflow-hidden bg-[#D3DAE7]">
                 <SafeImage
                   src={siteData.about.photo.src}
                   alt={siteData.about.photo.alt}
@@ -287,37 +287,37 @@ export function ClientView({ onSwitchToTech }: ClientViewProps) {
           </div>
 
           <div className="lg:col-span-7">
-            <span className="text-xs font-bold uppercase tracking-wider text-emerald-700">
-              {siteData.about.sectionLabel}
-            </span>
-            <h2 className="mt-2 text-2xl font-extrabold tracking-tight text-slate-900 sm:text-4xl">
-              {siteData.about.title}
-            </h2>
+            <h2 className={H2}>{siteData.about.title}</h2>
 
-            <div className="mt-5 space-y-4 text-base leading-relaxed text-slate-600">
+            <div className="mt-5 max-w-2xl space-y-4 text-base leading-relaxed text-[#1B2A5C]/85">
               {siteData.about.paragraphs.map((paragraph) => (
                 <p key={paragraph}>{paragraph}</p>
               ))}
             </div>
 
-            <ul className="mt-7 grid gap-3 sm:grid-cols-2">
+            <ul className="mt-7 grid gap-x-8 border-t border-[#1B2A5C]/25 sm:grid-cols-2">
               {siteData.about.highlights.map((highlight) => (
                 <li
                   key={highlight}
-                  className="flex items-start gap-2.5 rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm font-medium text-slate-700"
+                  className="flex items-baseline gap-3 border-b border-[#1B2A5C]/25 py-2.5 text-sm font-medium"
                 >
-                  <Check className="mt-0.5 h-4 w-4 shrink-0 text-emerald-600" />
+                  <span
+                    aria-hidden
+                    className="font-hand text-xl leading-none text-[#059669]"
+                  >
+                    ✓
+                  </span>
                   <span>{highlight}</span>
                 </li>
               ))}
             </ul>
 
-            <div className="mt-7 flex flex-wrap items-center gap-3">
+            <div className="mt-7">
               <a
                 href={siteData.about.cv.href}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2  border border-slate-300 bg-white px-5 py-3 text-sm font-bold text-slate-800 transition-colors hover:border-emerald-400 hover:text-emerald-700"
+                className={BTN_LINE}
               >
                 <FileText className="h-4 w-4" />
                 <span>{siteData.about.cv.label}</span>
@@ -327,25 +327,24 @@ export function ClientView({ onSwitchToTech }: ClientViewProps) {
         </div>
       </section>
 
-      {/* CONTACT */}
+      {/* CONTACT: el desprendible del presupuesto */}
       <section
         id="contacto"
-        className="border-t border-slate-200/80 bg-emerald-950 px-4 py-16 text-white sm:px-6 sm:py-20 lg:px-8"
+        className="relative border-t-2 border-dashed border-[#059669] bg-[#1B2A5C] px-4 py-16 text-[#EEF1F6] sm:px-6 sm:py-20 lg:px-8"
       >
+        <Scissors
+          aria-hidden
+          className="absolute -top-3 left-8 h-5 w-5 bg-[#E4E9F1] px-0.5 text-[#059669]"
+        />
         <div className="mx-auto max-w-7xl">
           <div className="max-w-2xl">
-            <span className="text-xs font-bold uppercase tracking-wider text-emerald-300">
-              {siteData.contact.sectionLabel}
-            </span>
-            <h2 className="mt-2 text-2xl font-extrabold tracking-tight text-white sm:text-4xl">
-              {siteData.contact.title}
-            </h2>
-            <p className="mt-3 text-base leading-relaxed text-emerald-100/80">
+            <h2 className={H2}>{siteData.contact.title}</h2>
+            <p className="mt-3 text-base leading-relaxed text-[#EEF1F6]/80">
               {siteData.contact.description}
             </p>
           </div>
 
-          <div className="mt-10 grid gap-5 sm:grid-cols-3">
+          <div className="mt-10 grid divide-y divide-[#EEF1F6]/20 border-y-2 border-[#059669] sm:grid-cols-3 sm:divide-x sm:divide-y-0">
             {siteData.contact.cards.map((card) => {
               const Icon = CONTACT_ICON_MAP[card.icon];
               return (
@@ -354,22 +353,18 @@ export function ClientView({ onSwitchToTech }: ClientViewProps) {
                   href={card.href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="group flex items-center justify-between gap-4  border border-emerald-800/80 bg-emerald-900/50 p-6 transition-all hover:-translate-y-0.5 hover:border-emerald-400/60 hover:bg-emerald-900"
+                  className="group flex items-center justify-between gap-4 p-5 transition-colors hover:bg-white/5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#34D399]"
                 >
                   <div className="flex items-center gap-4">
-                    <span className="flex h-12 w-12 items-center justify-center  bg-emerald-500/20 text-emerald-300 ring-1 ring-emerald-400/30">
-                      <Icon className="h-5 w-5" />
-                    </span>
+                    <Icon className="h-6 w-6 shrink-0 text-[#34D399]" />
                     <div>
-                      <div className="text-base font-bold text-white">
+                      <div className="font-display text-base font-bold">
                         {card.label}
                       </div>
-                      <div className="text-sm text-emerald-100/75">
-                        {card.value}
-                      </div>
+                      <div className="text-sm text-[#EEF1F6]/75">{card.value}</div>
                     </div>
                   </div>
-                  <ArrowUpRight className="h-5 w-5 text-emerald-300 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                  <ArrowUpRight className="h-5 w-5 shrink-0 text-[#34D399]" />
                 </a>
               );
             })}

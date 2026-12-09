@@ -6,13 +6,73 @@ html {
   scroll-behavior: smooth;
 }
 
-body {
+/* body {
   font-family: var(--font-sans), system-ui, -apple-system, sans-serif;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
+} */
+
+
+body {
+  font-family: "Caveat", cursive;
+  font-optical-sizing: auto;
+  font-weight:bold;
+  font-style: normal;
 }
 
-.tech-grid-bg {
+a, span{
+  font-family: var(--font-sans), system-ui, -apple-system, sans-serif;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  font-family: "Figtree", sans-serif;
+  font-optical-sizing: auto;
+  font-weight: bold;
+  font-style: normal;
+}
+
+.animation_scroll {
+  view-timeline-name: --image;
+  animation-timeline: --image;
+  animation-name: animation_scroll;
+  animation-fill-mode: both;
+  animation-range: entry 23% cover 50%;
+}
+
+@keyframes animation_scroll {
+  from {
+    opacity: 0;
+    scale: 0;
+  }
+  to {
+    opacity: 1;
+    scale: 100%;
+  }
+}
+
+
+@keyframes card-hop {
+  0%,
+  100% {
+    transform: translateY(-4px);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+.card-hop:hover {
+  animation: card-hop 1.4s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card-hop:hover {
+    animation: none;
+    transform: translateY(-4px);
+  }
+}
+
+
+/* .tech-grid-bg {
   background-image:
     linear-gradient(to right, rgba(148, 163, 184, 0.08) 1px, transparent 1px),
     linear-gradient(to bottom, rgba(148, 163, 184, 0.08) 1px, transparent 1px);
@@ -22,7 +82,7 @@ body {
 .client-dot-bg {
   background-image: radial-gradient(rgba(15, 23, 42, 0.07) 1px, transparent 1px);
   background-size: 24px 24px;
-}
+} */
 
 .blur-father-g-grid {
   /* display: grid;  */
