@@ -12,7 +12,6 @@ import {
   MapPin,
   Search,
   Send,
-  Terminal,
   Users,
   User,
 } from "lucide-react";
@@ -41,6 +40,48 @@ const STACK_CATEGORIES: TechCategoryFilter[] = [
   "Backend & DB",
   "Herramientas",
 ];
+
+/* Paleta: base en tinta #1B2A5C (fondo #0C1228, panel #131E44, hundido #0F1836, línea #2A3B78),
+   esmeralda #059669 para rellenos y #34D399 para texto sobre oscuro, texto #E4E9F5, apagado #A3AED0 */
+const FOCUS =
+  "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#34D399]";
+
+const BTN_AMBER = `inline-flex items-center gap-2 bg-[#059669] px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#047857] ${FOCUS}`;
+
+const BTN_LINE = `inline-flex items-center gap-2 border border-[#3A4D8F] px-5 py-3 text-sm font-semibold text-[#E4E9F5] transition-colors hover:border-[#059669] hover:text-white ${FOCUS}`;
+
+const INPUT =
+  "w-full border border-[#2A3B78] bg-[#0F1836] px-4 py-3 text-sm text-white placeholder:text-[#7F8BB8] focus:border-[#34D399] focus:outline-none focus-visible:ring-1 focus-visible:ring-[#34D399]";
+
+const H2 =
+  "font-display text-3xl font-bold leading-tight tracking-tight text-white sm:text-4xl";
+
+function CodeLine({
+  n,
+  indent = false,
+  children,
+}: {
+  n: number;
+  indent?: boolean;
+  children: React.ReactNode;
+}) {
+  return (
+    <li className="flex gap-4">
+      <span aria-hidden className="w-4 shrink-0 select-none text-right text-[#7F8BB8]">
+        {n}
+      </span>
+      <span className={`min-w-0 break-words ${indent ? "pl-4" : ""}`}>{children}</span>
+    </li>
+  );
+}
+
+function Key({ children }: { children: React.ReactNode }) {
+  return <span className="text-[#8FA6EB]">{children}</span>;
+}
+
+function Str({ children }: { children: React.ReactNode }) {
+  return <span className="text-[#34D399]">&quot;{children}&quot;</span>;
+}
 
 export function TechView({ onSwitchToClient }: TechViewProps) {
   const [selectedStackCategory, setSelectedStackCategory] =
@@ -140,33 +181,23 @@ export function TechView({ onSwitchToClient }: TechViewProps) {
   };
 
   return (
-    <div className="bg-slate-950 text-slate-100">
+    <div className="bg-[#0C1228] text-[#E4E9F5]">
       {/* HERO */}
       <section
         id="tech-inicio"
-        className="relative overflow-hidden border-b border-white/10 px-4 py-14 sm:px-6 sm:py-20 lg:px-8"
+        className="border-b border-[#2A3B78] px-4 py-14 sm:px-6 sm:py-20 lg:px-8"
       >
-        <div className="pointer-events-none absolute inset-0 tech-grid-bg opacity-50" />
-        <div className="pointer-events-none absolute right-0 top-0 h-96 w-96 rounded-full bg-cyan-500/10 blur-3xl" />
-
-        <div className="relative mx-auto grid max-w-7xl items-center gap-10 lg:grid-cols-12">
+        <div className="mx-auto grid max-w-7xl items-center gap-12 lg:grid-cols-12">
           <div className="lg:col-span-7">
-            <div className="inline-flex items-center gap-2   border  bg-cyan-500/10 px-3.5 py-1 font-mono text-xs font-medium text-cyan-300">
-              <Terminal className="h-3.5 w-3.5" />
-              <span>
-                {header.saludo} {header.nombre} Lautaro Di Salvo ·{" "}
-                {header.profesion}
-              </span>
-            </div>
+            {/* <p className="font-code text-sm text-[#8FA6EB]">
+              {header.saludo} {header.nombre} Lautaro Di Salvo, {header.profesion}
+            </p> */}
 
-            <h1 className="mt-5 text-3xl font-extrabold tracking-tight text-white sm:text-5xl sm:leading-[1.12]">
-              Desarrollador{" "}
-              <span className="bg-gradient-to-r  text-indigo-300 ">
-                Front-End &amp; Backend
-              </span>
+            <h1 className="font-display mt-4 text-4xl font-bold leading-[1.05] tracking-tight text-white sm:text-6xl">
+              Desarrollador Front-End &amp; Backend
             </h1>
 
-            <p className="mt-4 max-w-2xl text-base leading-relaxed text-slate-300 sm:text-lg">
+            <p className="mt-5 max-w-2xl text-base leading-relaxed text-[#E4E9F5]/85 sm:text-lg">
               {sobreMi.experiencia}. Desarrollo aplicaciones web modernas con{" "}
               <span className="font-semibold text-white">
                 Next.js, TypeScript, React y Tailwind CSS
@@ -176,8 +207,7 @@ export function TechView({ onSwitchToClient }: TechViewProps) {
                 Spring Boot, Docker y Postman
               </span>{" "}
               con bases de datos MySQL y PostgreSQL.
-            </p>{" "}
-          
+            </p>
 
             {/* Primary technical CTAs */}
             <div className="mt-8 flex flex-wrap items-center gap-3">
@@ -185,7 +215,7 @@ export function TechView({ onSwitchToClient }: TechViewProps) {
                 href={InfoSocialMedia.urlCV2027}
                 target="_blank"
                 rel="noopener noreferrer"
-                className=" inline-flex items-center gap-2  bg-cyan-500 px-5 py-3.5 text-sm font-bold text-slate-950 shadow-lg shadow-cyan-500/20 transition-all hover:bg-cyan-400"
+                className={BTN_AMBER}
               >
                 <FileText className="h-4 w-4" />
                 <span>Descargar CV 2027</span>
@@ -195,7 +225,7 @@ export function TechView({ onSwitchToClient }: TechViewProps) {
                 href={InfoSocialMedia.urlGithub}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2  border border-white/15 bg-white/5 px-5 py-3.5 text-sm font-semibold text-white transition-colors hover:border-cyan-400/60 hover:text-cyan-300"
+                className={BTN_LINE}
               >
                 <GitHubIcon className="h-4 w-4" />
                 <span>GitHub</span>
@@ -205,7 +235,7 @@ export function TechView({ onSwitchToClient }: TechViewProps) {
                 href={InfoSocialMedia.urlLinkedin}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2  border border-white/15 bg-white/5 px-5 py-3.5 text-sm font-semibold text-white transition-colors hover:border-cyan-400/60 hover:text-cyan-300"
+                className={BTN_LINE}
               >
                 <LinkedInIcon className="h-4 w-4" />
                 <span>LinkedIn</span>
@@ -213,51 +243,46 @@ export function TechView({ onSwitchToClient }: TechViewProps) {
             </div>
           </div>
 
-          {/* Right engineering snapshot */}
+          {/* Right engineering snapshot: archivo en el editor */}
           <div className="lg:col-span-5">
-            <div className="radius-5050 border border-white/10 bg-slate-900/90 p-6 shadow-2xl">
-              <div className="flex items-center justify-between border-b border-white/10 pb-3 font-mono text-xs text-slate-400">
-                <span>developer-profile.ts</span>
-                <span className="text-emerald-400">● active</span>
+            <div className="border border-[#2A3B78] bg-[#131E44]">
+              <div className="font-code flex items-end justify-between border-b border-[#2A3B78] bg-[#0F1836] text-xs">
+                <span className="border-t-2 border-t-[#059669] bg-[#131E44] px-4 py-2 text-[#E4E9F5]">
+                  developer-profile.ts
+                </span>
+                <span className="px-4 py-2 text-[#34D399]">active</span>
               </div>
 
-              <dl className="mt-4 space-y-3 font-mono text-xs sm:text-sm">
-                <div className="flex justify-between gap-4 border-b border-white/5 pb-2">
-                  <dt className="text-slate-400">ubicacion:</dt>
-                  <dd className="text-right text-slate-100">Argentina</dd>
-                </div>
-                <div className="flex justify-between gap-4 border-b border-white/5 pb-2">
-                  <dt className="text-slate-400">foco_principal:</dt>
-                  <dd className="text-right text-cyan-300">
-                    Next.js · React - JS · TS
-                  </dd>
-                </div>
-                <div className="flex justify-between gap-4 border-b border-white/5 pb-2">
-                  <dt className="text-slate-400">experiencia:</dt>
-                  <dd className="text-right text-slate-100">
-                    +3 años (desde 2022)
-                  </dd>
-                </div>
-                <div className="flex justify-between gap-4 border-b border-white/5 pb-2">
-                  <dt className="text-slate-400">equipos_backend:</dt>
-                  <dd className="text-right text-slate-100">
-                    Java - Spring Boot · MySQL · Docker
-                  </dd>
-                </div>
-                <div className="flex justify-between gap-4">
-                  <dt className="text-slate-400">proyectos_listados:</dt>
-                  <dd className="text-right text-emerald-300">
-                    {proyectos.length} repos &amp; demos
-                  </dd>
-                </div>
-              </dl>
+              <ol className="font-code space-y-1.5 p-5 text-xs leading-relaxed sm:text-sm">
+                <CodeLine n={1}>
+                  <span className="text-[#8FA6EB]">const</span> perfil = {"{"}
+                </CodeLine>
+                <CodeLine n={2} indent>
+                  <Key>ubicacion</Key>: <Str>Argentina</Str>,
+                </CodeLine>
+                <CodeLine n={3} indent>
+                  <Key>foco_principal</Key>: <Str>Next.js · React - JS · TS</Str>,
+                </CodeLine>
+                <CodeLine n={4} indent>
+                  <Key>experiencia</Key>: <Str>+3 años (desde 2022)</Str>,
+                </CodeLine>
+                <CodeLine n={5} indent>
+                  <Key>equipos_backend</Key>: <Str>Java - Spring Boot · MySQL · Docker</Str>,
+                </CodeLine>
+                <CodeLine n={6} indent>
+                  <Key>proyectos_listados</Key>:{" "}
+                  <span className="text-[#34D399]">{proyectos.length}</span>,{" "}
+                  <span className="text-[#A3AED0]">// repos &amp; demos</span>
+                </CodeLine>
+                <CodeLine n={7}>{"};"}</CodeLine>
+              </ol>
 
-              <div className="mt-5  border border-white/10 bg-slate-950 p-3.5 text-xs text-slate-400">
+              <div className="border-t border-[#2A3B78] p-5 text-xs text-[#A3AED0]">
                 ¿Buscás contratar una web sin tecnicismos?{" "}
                 <button
                   type="button"
                   onClick={onSwitchToClient}
-                  className="inline-flex items-center gap-1 font-semibold text-emerald-400 hover:underline"
+                  className={`inline-flex items-center gap-1.5 font-semibold text-[#34D399] underline-offset-4 hover:underline ${FOCUS}`}
                 >
                   <BriefcaseBusiness className="h-3.5 w-3.5" />
                   <span>Ir a vista para Negocios</span>
@@ -271,44 +296,36 @@ export function TechView({ onSwitchToClient }: TechViewProps) {
       {/* TECH STACK */}
       <section
         id="tech-stack"
-        className="border-b border-white/10 px-4 py-16 sm:px-6 sm:py-20 lg:px-8"
+        className="border-b border-[#2A3B78] px-4 py-16 sm:px-6 sm:py-20 lg:px-8"
       >
         <div className="mx-auto max-w-7xl">
-          <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
-            <div>
-              <span className="font-mono text-xs font-semibold uppercase tracking-wider text-cyan-400">
-                Stack &amp; Herramientas
-              </span>
-              <h2 className="mt-2 text-2xl font-extrabold tracking-tight text-white sm:text-4xl">
-                {sobreMi.tecnologias}
-              </h2>
-            </div>
+          <h2 className={H2}>{sobreMi.tecnologias}</h2>
 
-            {/* Category filter tabs */}
-            <div className="flex flex-wrap gap-1.5">
-              {STACK_CATEGORIES.map((category) => (
-                <button
-                  key={category}
-                  type="button"
-                  onClick={() => setSelectedStackCategory(category)}
-                  className={` px-3.5 py-1.5 text-xs font-semibold transition-all ${
-                    selectedStackCategory === category
-                      ? "bg-cyan-500 text-slate-950"
-                      : "border border-white/10 bg-white/5 text-slate-300 hover:border-cyan-400/50 hover:text-white"
-                  }`}
-                >
-                  {category}
-                </button>
-              ))}
-            </div>
+          {/* Category filter tabs */}
+          <div className="font-code mt-6 flex flex-wrap border-b border-[#2A3B78]">
+            {STACK_CATEGORIES.map((category) => (
+              <button
+                key={category}
+                type="button"
+                onClick={() => setSelectedStackCategory(category)}
+                aria-pressed={selectedStackCategory === category}
+                className={`border-t-2 px-4 py-2 text-xs transition-colors ${FOCUS} ${
+                  selectedStackCategory === category
+                    ? "border-t-[#059669] bg-[#131E44] text-white"
+                    : "border-t-transparent text-[#A3AED0] hover:text-white"
+                }`}
+              >
+                {category}
+              </button>
+            ))}
           </div>
 
-          {/* Icons Grid */}
-          <div className="mt-8 grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6">
+          {/* Stack grid */}
+          <div className="mt-8 grid grid-cols-2 border-l border-t border-[#2A3B78] sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6">
             {filteredStack.map((tech) => (
               <div
                 key={tech.id}
-                className="radius-5050 flex items-center gap-3  border border-white/10 bg-slate-900/70 p-3.5 transition-colors  hover:bg-slate-900"
+                className="flex items-center gap-3 border-b border-r border-[#2A3B78] bg-[#131E44] p-4"
               >
                 <SafeImage
                   src={tech.img}
@@ -318,10 +335,10 @@ export function TechView({ onSwitchToClient }: TechViewProps) {
                   className="h-8 w-8 shrink-0 object-contain"
                 />
                 <div className="min-w-0">
-                  <div className="truncate text-sm font-semibold text-slate-100">
+                  <div className="truncate text-sm font-semibold text-white">
                     {tech.tecnologia}
                   </div>
-                  <div className="truncate font-mono text-[10px] text-slate-400">
+                  <div className="font-code truncate text-[10px] text-[#A3AED0]">
                     {tech.category}
                   </div>
                 </div>
@@ -351,18 +368,13 @@ export function TechView({ onSwitchToClient }: TechViewProps) {
       {/* TECHNICAL PROJECTS WITH FILTERS */}
       <section
         id="tech-proyectos"
-        className="border-b border-white/10 px-4 py-16 sm:px-6 sm:py-20 lg:px-8"
+        className="border-b border-[#2A3B78] px-4 py-16 sm:px-6 sm:py-20 lg:px-8"
       >
         <div className="mx-auto max-w-7xl">
           <div className="flex flex-col justify-between gap-4 lg:flex-row lg:items-end">
             <div>
-              <span className="font-mono text-xs font-semibold uppercase tracking-wider text-cyan-400">
-                Código, repositorios y demos
-              </span>
-              <h2 className="mt-2 text-2xl font-extrabold tracking-tight text-white sm:text-4xl">
-                {dataApp.es.sectionProjects} Técnicos
-              </h2>
-              <p className="mt-2 max-w-2xl text-sm text-slate-400 sm:text-base">
+              <h2 className={H2}>{dataApp.es.sectionProjects} Técnicos</h2>
+              <p className="mt-3 max-w-2xl text-sm text-[#A3AED0] sm:text-base">
                 Filtrá por tecnología, modalidad de trabajo o palabra clave para
                 encontrar la experiencia exacta que estás buscando para tu
                 equipo.
@@ -372,18 +384,18 @@ export function TechView({ onSwitchToClient }: TechViewProps) {
             {/* Search & Collab controls */}
             <div className="flex flex-wrap items-center gap-3">
               <div className="relative">
-                <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
+                <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#A3AED0]" />
                 <input
                   type="text"
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
                   placeholder="Buscar proyecto o tech..."
                   aria-label="Buscar proyecto o tecnología"
-                  className="w-56 radius-5050 border border-white/10 bg-slate-900 py-2 pl-9 pr-3 text-xs text-white placeholder:text-slate-500 focus:border-cyan-400 focus:outline-none sm:w-64"
+                  className="w-56 border border-[#2A3B78] bg-[#131E44] py-2 pl-9 pr-3 text-xs text-white placeholder:text-[#7F8BB8] focus:border-[#34D399] focus:outline-none focus-visible:ring-1 focus-visible:ring-[#34D399] sm:w-64"
                 />
               </div>
 
-              <div className="flex radius-5050 border border-white/10 bg-slate-900 p-1 text-xs">
+              <div className="flex border border-[#2A3B78] bg-[#131E44] text-xs">
                 {(
                   [
                     { key: "todos", label: "Todos" },
@@ -395,10 +407,11 @@ export function TechView({ onSwitchToClient }: TechViewProps) {
                     key={tab.key}
                     type="button"
                     onClick={() => setCollabFilter(tab.key)}
-                    className={`radius-5050 px-2.5 py-1 font-medium transition-colors ${
+                    aria-pressed={collabFilter === tab.key}
+                    className={`px-3 py-2 font-medium transition-colors ${FOCUS} ${
                       collabFilter === tab.key
-                        ? "bg-cyan-500 text-slate-950"
-                        : "text-slate-400 hover:text-white"
+                        ? "bg-[#059669] text-white"
+                        : "text-[#A3AED0] hover:text-white"
                     }`}
                   >
                     {tab.label}
@@ -431,54 +444,51 @@ export function TechView({ onSwitchToClient }: TechViewProps) {
           </div> */}
 
           {/* Projects Grid */}
-
-          <div className="blur-father-g-grid mt-8 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+          <div className="mt-8 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
             {filteredProjects.map((project) => (
               <article
                 key={`${project.id}-${project.tituloProyecto}`}
-                className="blur-childs-card group flex flex-col overflow-hidden radius-5050 border border-white/10
-                   bg-slate-900/80 transition-all hover:-translate-y-1 hover:border-cyan-400/50"
+                className="animation_scroll group flex flex-col border border-[#2A3B78] bg-[#131E44] transition-colors hover:border-[#059669]/60"
               >
-                <div className="relative aspect-[16/10] w-full overflow-hidden bg-slate-950">
+                <div className="relative aspect-[16/10] w-full overflow-hidden border-b border-[#2A3B78] bg-[#0F1836]">
                   <SafeImage
                     src={project.imagenProyecto}
                     alt={project.tituloProyecto}
                     fallbackLabel={project.tituloProyecto}
-                    className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                    className="h-full w-full object-cover"
                   />
-                  <div className="absolute left-3 top-3 flex items-center gap-1.5">
-                    <span
-                      className={`inline-flex items-center gap-1 rounded-full px-2.5 py-1 font-mono text-[10px] font-semibold backdrop-blur-md ${
-                        project.colaborative
-                          ? "border border-indigo-400/40 bg-indigo-950/80 text-indigo-200"
-                          : "border border-emerald-400/40 bg-emerald-950/80 text-emerald-200"
-                      }`}
-                    >
-                      {project.colaborative ? (
-                        <>
-                          <Users className="h-3 w-3" />
-                          Colaborativo
-                        </>
-                      ) : (
-                        <>
-                          <User className="h-3 w-3" />
-                          Individual
-                        </>
-                      )}
-                    </span>
-                  </div>
 
-                  <span className="absolute right-3 top-3 rounded-full border border-white/15 bg-slate-950/80 px-2.5 py-1 font-mono text-[10px] text-slate-300 backdrop-blur-md">
+                  <span
+                    className={`font-code absolute left-0 top-0 inline-flex items-center gap-1 border-b border-r bg-[#0F1836] px-2.5 py-1 text-[10px] font-semibold ${
+                      project.colaborative
+                        ? "border-[#8FA6EB]/50 text-[#8FA6EB]"
+                        : "border-[#059669]/50 text-[#34D399]"
+                    }`}
+                  >
+                    {project.colaborative ? (
+                      <>
+                        <Users className="h-3 w-3" />
+                        Colaborativo
+                      </>
+                    ) : (
+                      <>
+                        <User className="h-3 w-3" />
+                        Individual
+                      </>
+                    )}
+                  </span>
+
+                  <span className="font-code absolute right-0 top-0 border-b border-l border-[#2A3B78] bg-[#0F1836] px-2.5 py-1 text-[10px] text-[#E4E9F5]">
                     {project.date}
                   </span>
                 </div>
 
                 <div className="flex flex-1 flex-col justify-between p-5">
                   <div>
-                    <h3 className="text-lg font-bold text-white group-hover:text-cyan-300">
+                    <h3 className="font-display text-lg font-bold text-white">
                       {project.tituloProyecto}
                     </h3>
-                    <p className="mt-2 text-sm leading-relaxed text-slate-400">
+                    <p className="mt-2 text-sm leading-relaxed text-[#A3AED0]">
                       {project.desc}
                     </p>
 
@@ -490,10 +500,10 @@ export function TechView({ onSwitchToClient }: TechViewProps) {
                           type="button"
                           onClick={() => setSelectedProjectTech(tech.nombre)}
                           title={`Filtrar por ${tech.nombre}`}
-                          className={`rounded-md px-2 py-0.5 font-mono text-[11px] transition-colors ${
+                          className={`font-code px-2 py-0.5 text-[11px] transition-colors ${FOCUS} ${
                             selectedProjectTech === tech.nombre
-                              ? "bg-cyan-500 font-semibold text-slate-950"
-                              : "border border-white/10 bg-slate-950 text-slate-300 hover:border-cyan-400/40 hover:text-cyan-200"
+                              ? "bg-[#059669] font-semibold text-white"
+                              : "border border-[#2A3B78] bg-[#0F1836] text-[#E4E9F5] hover:border-[#059669]/60 hover:text-white"
                           }`}
                         >
                           {tech.nombre}
@@ -503,13 +513,13 @@ export function TechView({ onSwitchToClient }: TechViewProps) {
                   </div>
 
                   {/* Action links */}
-                  <div className="mt-5 flex items-center gap-2.5 border-t border-white/10 pt-4">
+                  <div className="mt-5 flex items-center gap-2.5 border-t border-[#2A3B78] pt-4">
                     {project.linkRepo && (
                       <a
                         href={project.linkRepo}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-xl border border-white/15 bg-white/5 px-3 py-2 text-xs font-semibold text-slate-200 transition-colors hover:border-cyan-400/60 hover:text-cyan-200"
+                        className={`inline-flex flex-1 items-center justify-center gap-1.5 border border-[#3A4D8F] px-3 py-2 text-xs font-semibold text-[#E4E9F5] transition-colors hover:border-[#059669] hover:text-white ${FOCUS}`}
                       >
                         <GitHubIcon className="h-3.5 w-3.5" />
                         <span>Código</span>
@@ -520,7 +530,7 @@ export function TechView({ onSwitchToClient }: TechViewProps) {
                         href={project.linkweb}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-xl bg-cyan-500 px-3 py-2 text-xs font-bold text-slate-950 transition-colors hover:bg-cyan-400"
+                        className={`inline-flex flex-1 items-center justify-center gap-1.5 bg-[#059669] px-3 py-2 text-xs font-semibold text-white transition-colors hover:bg-[#047857] ${FOCUS}`}
                       >
                         <span>Demo</span>
                         <ExternalLink className="h-3.5 w-3.5" />
@@ -537,42 +547,37 @@ export function TechView({ onSwitchToClient }: TechViewProps) {
       {/* TECHNICAL ABOUT */}
       <section
         id="tech-sobre-mi"
-        className="border-b border-white/10 px-4 py-16 sm:px-6 sm:py-20 lg:px-8 "
+        className="border-b border-[#2A3B78] bg-[#1B2A5C] px-4 py-16 sm:px-6 sm:py-20 lg:px-8"
       >
-        <div className="mx-auto grid max-w-7xl items-center gap-10 lg:grid-cols-12">
+        <div className="mx-auto grid max-w-7xl items-center gap-12 lg:grid-cols-12">
           <div className="lg:col-span-4">
-            <div className="overflow-hidden radius-5050 border border-white/10 bg-slate-900 p-3">
-              <div className="aspect-square overflow-hidden  bg-slate-950 radius-5050">
+            <div className="border border-[#2A3B78] bg-[#131E44] p-3">
+              <div className="aspect-square overflow-hidden bg-[#0F1836]">
                 <SafeImage
                   src={sobreMi.selfie}
                   alt="Lautaro Di Salvo"
                   fallbackLabel="Lautaro Di Salvo"
                   variant="avatar"
-                  className="h-full w-full object-cover radius-5050"
+                  className="h-full w-full object-cover"
                 />
               </div>
             </div>
           </div>
 
           <div className="lg:col-span-8">
-            <span className="font-mono text-xs font-semibold uppercase tracking-wider text-cyan-400">
-              Perfil &amp; Cultura de equipo
-            </span>
-            <h2 className="mt-2 text-2xl font-extrabold tracking-tight text-white sm:text-4xl">
-              {sobreMi.titulo}
-            </h2>
+            <h2 className={H2}>{sobreMi.titulo}</h2>
 
-            <div className="mt-4 flex flex-wrap gap-3 text-xs font-medium text-slate-300">
-              <span className="inline-flex items-center gap-1.5  border border-white/10 bg-white/5 px-3 py-1">
-                <MapPin className="h-3.5 w-3.5 text-cyan-400" />
+            <div className="mt-5 flex flex-wrap gap-3 text-xs font-medium text-[#E4E9F5]">
+              <span className="inline-flex items-center gap-1.5 border border-[#2A3B78] bg-[#131E44] px-3 py-1.5">
+                <MapPin className="h-3.5 w-3.5 text-[#34D399]" />
                 {sobreMi.proveniencia}
               </span>
-              <span className="inline-flex items-center gap-1.5  border border-cyan-500/30 bg-cyan-500/10 px-3 py-1 text-cyan-200">
+              <span className="inline-flex items-center gap-1.5 border border-[#059669]/50 bg-[#131E44] px-3 py-1.5 text-[#34D399]">
                 {sobreMi.experiencia}
               </span>
             </div>
 
-            <p className="mt-5 text-base leading-relaxed text-slate-300">
+            <p className="mt-5 max-w-2xl text-base leading-relaxed text-[#E4E9F5]/85">
               {sobreMi.porqueSigo}
             </p>
 
@@ -581,7 +586,7 @@ export function TechView({ onSwitchToClient }: TechViewProps) {
                 href={InfoSocialMedia.urlCV2027}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2  bg-white px-5 py-3 text-sm font-bold text-slate-950 transition-colors hover:bg-cyan-300"
+                className={BTN_AMBER}
               >
                 <FileText className="h-4 w-4" />
                 <span>Ver Curriculum Fullstack 2027</span>
@@ -590,7 +595,7 @@ export function TechView({ onSwitchToClient }: TechViewProps) {
                 href={InfoSocialMedia.urlGithub}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2  border border-white/15 bg-white/5 px-5 py-3 text-sm font-semibold text-white hover:border-cyan-400/50"
+                className={BTN_LINE}
               >
                 <GitHubIcon className="h-4 w-4" />
                 <span>Seguir en GitHub</span>
@@ -605,15 +610,10 @@ export function TechView({ onSwitchToClient }: TechViewProps) {
         id="tech-contacto"
         className="px-4 py-16 sm:px-6 sm:py-20 lg:px-8"
       >
-        <div className="mx-auto grid max-w-7xl gap-10 lg:grid-cols-12">
+        <div className="mx-auto grid max-w-7xl gap-12 lg:grid-cols-12">
           <div className="lg:col-span-5">
-            <span className="font-mono text-xs font-semibold uppercase tracking-wider text-cyan-400">
-              {contacto.Contacto}
-            </span>
-            <h2 className="mt-2 text-2xl font-extrabold tracking-tight text-white sm:text-4xl">
-              {contacto.razonContacto}
-            </h2>
-            <p className="mt-3 text-sm leading-relaxed text-slate-400 sm:text-base">
+            <h2 className={H2}>{contacto.razonContacto}</h2>
+            <p className="mt-3 text-sm leading-relaxed text-[#A3AED0] sm:text-base">
               {contacto.agradecimiento}. Si buscás sumar un desarrollador
               Front-End / Fullstack con Next.js, TypeScript y experiencia
               colaborativa, escribime directamente por acá o por cualquiera de
@@ -621,21 +621,21 @@ export function TechView({ onSwitchToClient }: TechViewProps) {
             </p>
 
             <div className="mt-7 space-y-3">
-              <div className="flex items-center justify-between  border border-white/10 bg-slate-900 p-4">
+              <div className="flex items-center justify-between border border-[#2A3B78] bg-[#131E44] p-4">
                 <div className="flex items-center gap-3">
-                  <Mail className="h-5 w-5 text-cyan-400" />
-                  <span className="font-mono text-xs text-slate-200 sm:text-sm">
+                  <Mail className="h-5 w-5 text-[#34D399]" />
+                  <span className="font-code text-xs text-[#E4E9F5] sm:text-sm">
                     {/* {InfoSocialMedia.emailRaw} */}
                   </span>
                 </div>
                 <button
                   type="button"
                   onClick={handleCopyEmail}
-                  className="inline-flex items-center gap-1.5 rounded-lg border border-white/10 bg-white/5 px-2.5 py-1.5 text-xs font-semibold text-slate-200 hover:border-cyan-400/50"
+                  className={`inline-flex items-center gap-1.5 border border-[#3A4D8F] px-2.5 py-1.5 text-xs font-semibold text-[#E4E9F5] transition-colors hover:border-[#059669] ${FOCUS}`}
                 >
                   {copiedEmail ? (
                     <>
-                      <Check className="h-3.5 w-3.5 text-emerald-400" />
+                      <Check className="h-3.5 w-3.5 text-[#34D399]" />
                       <span>Copiado</span>
                     </>
                   ) : (
@@ -648,33 +648,22 @@ export function TechView({ onSwitchToClient }: TechViewProps) {
               </div>
 
               <div className="grid grid-cols-3 gap-3">
-                <a
-                  href={InfoSocialMedia.urlGithub}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex items-center justify-center gap-2  border border-white/10 bg-slate-900 p-3.5 text-xs font-semibold text-slate-200 hover:border-cyan-400/50 hover:text-cyan-300"
-                >
-                  <GitHubIcon className="h-4 w-4" />
-                  <span>GitHub</span>
-                </a>
-                <a
-                  href={InfoSocialMedia.urlLinkedin}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex items-center justify-center gap-2  border border-white/10 bg-slate-900 p-3.5 text-xs font-semibold text-slate-200 hover:border-cyan-400/50 hover:text-cyan-300"
-                >
-                  <LinkedInIcon className="h-4 w-4" />
-                  <span>LinkedIn</span>
-                </a>
-                <a
-                  href={InfoSocialMedia.urlWhatsupp}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex items-center justify-center gap-2  border border-white/10 bg-slate-900 p-3.5 text-xs font-semibold text-slate-200 hover:border-emerald-400/50 hover:text-emerald-300"
-                >
-                  <WhatsAppIcon className="h-4 w-4" />
-                  <span>WhatsApp</span>
-                </a>
+                {[
+                  { href: InfoSocialMedia.urlGithub, label: "GitHub", Icon: GitHubIcon },
+                  { href: InfoSocialMedia.urlLinkedin, label: "LinkedIn", Icon: LinkedInIcon },
+                  { href: InfoSocialMedia.urlWhatsupp, label: "WhatsApp", Icon: WhatsAppIcon },
+                ].map(({ href, label, Icon }) => (
+                  <a
+                    key={label}
+                    href={href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className={`flex items-center justify-center gap-2 border border-[#2A3B78] bg-[#131E44] p-3.5 text-xs font-semibold text-[#E4E9F5] transition-colors hover:border-[#059669] hover:text-white ${FOCUS}`}
+                  >
+                    <Icon className="h-4 w-4" />
+                    <span>{label}</span>
+                  </a>
+                ))}
               </div>
             </div>
           </div>
@@ -682,13 +671,13 @@ export function TechView({ onSwitchToClient }: TechViewProps) {
           <div className="lg:col-span-7">
             <form
               onSubmit={handleSubmitMail}
-              className="radius-5050 border border-white/10 bg-slate-900/90 p-6 sm:p-8"
+              className="border border-[#2A3B78] bg-[#131E44] p-6 sm:p-8"
             >
               <div className="grid gap-4 sm:grid-cols-2">
                 <div>
                   <label
                     htmlFor="tech-contact-name"
-                    className="mb-1.5 block text-xs font-semibold text-slate-300"
+                    className="mb-1.5 block text-xs font-semibold text-[#E4E9F5]"
                   >
                     {contacto.nombreYapellido}
                   </label>
@@ -699,14 +688,14 @@ export function TechView({ onSwitchToClient }: TechViewProps) {
                     value={contactName}
                     onChange={(e) => setContactName(e.target.value)}
                     placeholder="Ej: Sofía Méndez — Tech Recruiter"
-                    className="w-full rounded-xl border border-white/10 bg-slate-950 px-4 py-3 text-sm text-white placeholder:text-slate-500 focus:border-cyan-400 focus:outline-none"
+                    className={INPUT}
                   />
                 </div>
 
                 <div>
                   <label
                     htmlFor="tech-contact-reason"
-                    className="mb-1.5 block text-xs font-semibold text-slate-300"
+                    className="mb-1.5 block text-xs font-semibold text-[#E4E9F5]"
                   >
                     Puesto, proyecto o tecnología
                   </label>
@@ -717,7 +706,7 @@ export function TechView({ onSwitchToClient }: TechViewProps) {
                     value={contactReason}
                     onChange={(e) => setContactReason(e.target.value)}
                     placeholder="Ej: Frontend Next.js / TypeScript"
-                    className="w-full rounded-xl border border-white/10 bg-slate-950 px-4 py-3 text-sm text-white placeholder:text-slate-500 focus:border-cyan-400 focus:outline-none"
+                    className={INPUT}
                   />
                 </div>
               </div>
@@ -725,7 +714,7 @@ export function TechView({ onSwitchToClient }: TechViewProps) {
               <div className="mt-4">
                 <label
                   htmlFor="tech-contact-message"
-                  className="mb-1.5 block text-xs font-semibold text-slate-300"
+                  className="mb-1.5 block text-xs font-semibold text-[#E4E9F5]"
                 >
                   {contacto.placeholdertextarea}
                 </label>
@@ -736,15 +725,12 @@ export function TechView({ onSwitchToClient }: TechViewProps) {
                   value={contactMessage}
                   onChange={(e) => setContactMessage(e.target.value)}
                   placeholder="Contame sobre la búsqueda, el equipo o el proyecto..."
-                  className="w-full rounded-xl border border-white/10 bg-slate-950 px-4 py-3 text-sm text-white placeholder:text-slate-500 focus:border-cyan-400 focus:outline-none"
+                  className={INPUT}
                 />
               </div>
 
               <div className="mt-6 flex flex-wrap items-center gap-3">
-                <button
-                  type="submit"
-                  className="inline-flex items-center gap-2  bg-cyan-500 px-6 py-3 text-sm font-bold text-slate-950 transition-colors hover:bg-cyan-400"
-                >
+                <button type="submit" className={BTN_AMBER}>
                   <Send className="h-4 w-4" />
                   <span>{contacto.enviar} por Email</span>
                 </button>
@@ -753,7 +739,7 @@ export function TechView({ onSwitchToClient }: TechViewProps) {
                   href={buildWhatsAppHref()}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2  border border-white/15 bg-white/5 px-5 py-3 text-sm font-semibold text-slate-200 transition-colors hover:border-emerald-400/50 hover:text-emerald-300"
+                  className={BTN_LINE}
                 >
                   <WhatsAppIcon className="h-4 w-4" />
                   <span>Enviar por WhatsApp</span>
