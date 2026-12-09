@@ -272,7 +272,7 @@ export function TechView({ onSwitchToClient }: TechViewProps) {
                 <CodeLine n={6} indent>
                   <Key>proyectos_listados</Key>:{" "}
                   <span className="text-[#34D399]">{proyectos.length}</span>,{" "}
-                  <span className="text-[#A3AED0]">// repos &amp; demos</span>
+                  <span className="text-[#A3AED0]">repos &amp; demos</span>
                 </CodeLine>
                 <CodeLine n={7}>{"};"}</CodeLine>
               </ol>
