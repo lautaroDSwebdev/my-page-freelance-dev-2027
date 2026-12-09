@@ -20,16 +20,21 @@ const CLIENT_POINTS = [
 
 const STACK = [
   "Next.js",
+  "JavaSpring",
   "TypeScript",
   "React",
   "Node.js",
   "Tailwind",
   "React Query",
   "Redux Toolkit",
+  "Java",
   "Spring Boot",
+  "Spring Security",
+  "JWT",
+  "MySQL Worckbench",
+  "Table Plus",
   "Docker",
   "Postman",
-  "MySQL",
 ];
 
 const STACK_ROWS = Array.from({ length: Math.ceil(STACK.length / 3) }, (_, i) =>
